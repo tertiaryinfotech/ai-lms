@@ -13,7 +13,7 @@ const live = (id: string, label: string): NavItem => ({ id, label, status: "live
 export const NAV: Record<RoleCode, NavSection[]> = {
   training_provider: [
     { label: "Menu", items: [
-      planned("tp-dashboard", "TP Dashboard"), live("cms", "CMS"), live("categories", "Manage Categories"),
+      live("tp-dashboard", "TP Dashboard"), live("cms", "CMS"), live("categories", "Manage Categories"),
       live("admin-users", "Admin Users"), live("audit-issues", "Audit Issues"), live("cron-jobs", "Cron Jobs"),
     ] },
     { label: "System", items: [
@@ -22,7 +22,7 @@ export const NAV: Record<RoleCode, NavSection[]> = {
       live("stores", "Manage Stores"), live("order-statuses", "Order Statuses"), planned("gst", "GST"),
     ] },
     { label: "Configuration", items: [
-      planned("config", "Open Configuration"), planned("credentials", "Credentials"), live("api-summary", "API Summary"),
+      planned("config", "Open Configuration"), live("credentials", "Credentials"), live("api-summary", "API Summary"),
       live("bulk-ai-covers", "Bulk AI Covers"), planned("workflows", "Agentic Workflows"),
     ] },
   ],

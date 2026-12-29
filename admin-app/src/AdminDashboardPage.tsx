@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { adminDashboardApi } from "./api";
 import type { AdminDashboardDto } from "./api";
 
-export function AdminDashboardPage() {
+export function AdminDashboardPage({ title = "Admin Dashboard" }: { title?: string }) {
   const [data, setData] = useState<AdminDashboardDto | null>(null);
   const [error, setError] = useState("");
 
@@ -14,8 +14,8 @@ export function AdminDashboardPage() {
   }, []);
 
   return (
-    <section aria-label="Admin Dashboard">
-      <h2 className="card-title">Admin Dashboard</h2>
+    <section aria-label={title}>
+      <h2 className="card-title">{title}</h2>
       <p className="muted small">{data ? `Classes as at ${data.today}, from this site's own records.` : "Loading…"}</p>
       {error && <p className="error">{error}</p>}
 

@@ -9,6 +9,7 @@ import { ClassesPage } from "./ClassesPage";
 import { BrowseCoursesPage } from "./BrowseCoursesPage";
 import { BillingHistoryPage } from "./BillingHistoryPage";
 import { CertificateHistoryPage } from "./CertificateHistoryPage";
+import { CredentialsPage } from "./CredentialsPage";
 import { CalendarPage } from "./CalendarPage";
 import { RegistrationsPage } from "./RegistrationsPage";
 import { CoursesPage } from "./CoursesPage";
@@ -119,6 +120,7 @@ const screens: Record<string, (ctx: { actorId: number; isTrainingProvider: boole
   "browse-courses": () => <BrowseCoursesPage />,
   "billing-history": () => <BillingHistoryPage />,
   "certificate-history": () => <CertificateHistoryPage />,
+  credentials: () => <CredentialsPage />,
   "my-classes": ({ role }) => <ClassesPage key="my-classes" bucket="all" scope={role === "learner" ? "learner" : "trainer"} />,
   "class-ongoing": () => <ClassesPage key="ongoing" bucket="ongoing" />,
   "class-upcoming": () => <ClassesPage key="upcoming" bucket="upcoming" />,
@@ -158,6 +160,7 @@ const screens: Record<string, (ctx: { actorId: number; isTrainingProvider: boole
   "funding-tags": () => <FundingTagsPage />,
   "marketing-dashboard": () => <MarketingDashboardPage />,
   dashboard: () => <AdminDashboardPage />,
+  "tp-dashboard": () => <AdminDashboardPage title="TP Dashboard" />,
   "learner-groups": () => <LearnerGroupsPage />,
   cache: () => <CacheTypesPage />,
   "api-summary": () => <ApiSummaryPage />,

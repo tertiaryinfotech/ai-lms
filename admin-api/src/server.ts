@@ -363,6 +363,15 @@ app.get("/api/certificate-history", requireStaff, requireRoles("learner"), async
   res.json({ rows });
 }));
 
+// Training Provider → Credentials: only whether each key this site needs is set. Values are never sent.
+app.get("/api/credentials", requireStaff, requireRoles("training_provider"), asyncRoute(async (_req, res) => {
+  const pg = process.env.DB_DIALECT === "pg";
+  res.json({ items: [
+    { label: "Email sending (Resend)", configured: Boolean(process.env.RESEND_API_KEY) },
+    { label: "Database connection", configured: Boolean(pg ? process.env.PG_URL : process.env.DB_PASSWORD) },
+  ] });
+}));
+
 // Learner Billing History: the learner's own orders (read only).
 app.get("/api/billing-history", requireStaff, requireRoles("learner"), asyncRoute(async (req, res) => {
   res.json(await listBillingHistory(await signedInEmail(sessionOf(req).userId ?? 0)));
@@ -549,7 +558,7 @@ app.get("/api/categories", requireStaff, requireRoles("developer", "training_pro
 }));
 
 // Admin → Admin Dashboard (read only): class counts and learners in ongoing classes.
-app.get("/api/dashboard/admin", requireStaff, requireRoles("admin"), asyncRoute(async (_req, res) => {
+app.get("/api/dashboard/admin", requireStaff, requireRoles("admin", "training_provider"), asyncRoute(async (_req, res) => {
   res.json(await adminDashboard());
 }));
 

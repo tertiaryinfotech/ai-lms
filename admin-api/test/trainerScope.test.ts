@@ -154,3 +154,16 @@ test("learner sees own certificate history; a trainer cannot", async () => {
   assert.ok(certs.json.rows.every((r: { endDate: string }) => !!r.endDate));
   assert.equal((await call("/api/certificate-history", { cookie: await signIn(TRAINER, "trainer") })).status, 403);
 });
+
+test("dashboard figures: admin opens them; a trainer does not", async () => {
+  const admin = await call("/api/dashboard/admin", { cookie: await signIn(ADMIN) });
+  assert.equal(admin.status, 200);
+  assert.equal(typeof admin.json.ongoing, "number");
+  assert.equal((await call("/api/dashboard/admin", { cookie: await signIn(TRAINER, "trainer") })).status, 403);
+});
+
+test("credentials show only set / not set; only a training provider may open them", async () => {
+  const admin = await call("/api/credentials", { cookie: await signIn(ADMIN) });
+  assert.equal(admin.status, 403);
+  assert.equal((await call("/api/credentials", { cookie: await signIn(TRAINER, "trainer") })).status, 403);
+});

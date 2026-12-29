@@ -176,6 +176,11 @@ export const certificateHistoryApi = {
   list: () => call<CertificateHistoryDto>("/api/certificate-history"),
 };
 
+export type CredentialItemDto = { label: string; configured: boolean };
+export const credentialsApi = {
+  list: () => call<{ items: CredentialItemDto[] }>("/api/credentials"),
+};
+
 export const billingApi = {
   history: () => call<BillingHistoryDto>("/api/billing-history"),
 };
