@@ -59,44 +59,49 @@ const sessionOf = (req: Request) => (req as Request & { session: Session }).sess
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 
-app.post("/api/auth/login", async (req, res) => {
+/** Express 4 does not pass a rejected promise to the error handler; this does. */
+const asyncRoute = (fn: (req: Request, res: Response) => Promise<unknown>) =>
+  (req: Request, res: Response, next: NextFunction) => { fn(req, res).catch(next); };
+
+
+app.post("/api/auth/login", asyncRoute(async (req, res) => {
   const outcome = await signInWithPassword(req.body?.email, req.body?.password);
   if (!outcome.ok) return void res.status(401).json({ error: outcome.message });
   setCookie(res, outcome.cookie);
   res.json({ ok: true });
-});
+}));
 
-app.post("/api/auth/code/send", async (req, res) => {
+app.post("/api/auth/code/send", asyncRoute(async (req, res) => {
   const outcome = await sendSignInCode(req.body?.email);
   res.status(outcome.ok ? 200 : 400).json({ message: outcome.message });
-});
+}));
 
-app.post("/api/auth/code/verify", async (req, res) => {
+app.post("/api/auth/code/verify", asyncRoute(async (req, res) => {
   const outcome = await signInWithCode(req.body?.email, req.body?.code);
   if (!outcome.ok) return void res.status(401).json({ error: outcome.message });
   setCookie(res, outcome.cookie);
   res.json({ ok: true });
-});
+}));
 
-app.get("/api/auth/me", async (req, res) => {
+app.get("/api/auth/me", asyncRoute(async (req, res) => {
   const session = await getSession(req.headers.cookie);
   if (!session) return void res.status(401).json({ error: "Please sign in." });
   res.json(await describeSession(session));
-});
+}));
 
-app.post("/api/auth/role", async (req, res) => {
+app.post("/api/auth/role", asyncRoute(async (req, res) => {
   const session = await getSession(req.headers.cookie);
   if (!session) return void res.status(401).json({ error: "Please sign in." });
   if (!isRoleCode(req.body?.role) || !(await chooseRole(session, req.headers.cookie, req.body.role))) {
     return void res.status(403).json({ error: "You do not hold that role." });
   }
   res.json({ ok: true, activeRole: req.body.role });
-});
+}));
 
-app.post("/api/auth/logout", async (req, res) => {
+app.post("/api/auth/logout", asyncRoute(async (req, res) => {
   setCookie(res, await endSession(req.headers.cookie));
   res.json({ ok: true });
-});
+}));
 
 app.get("/api/nav", requireStaff, (req, res) => {
   const role = sessionOf(req).activeRole;
@@ -114,10 +119,6 @@ function requireRoles(...roles: string[]) {
     next();
   };
 }
-
-/** Express 4 does not pass a rejected promise to the error handler; this does. */
-const asyncRoute = (fn: (req: Request, res: Response) => Promise<unknown>) =>
-  (req: Request, res: Response, next: NextFunction) => { fn(req, res).catch(next); };
 
 const actorOf = (req: Request) => ({ role: sessionOf(req).activeRole, id: sessionOf(req).userId });
 const USERS_ROLES = ["admin", "training_provider"];
