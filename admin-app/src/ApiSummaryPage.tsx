@@ -1,3 +1,4 @@
+import { Spinner } from "./Spinner";
 // Configuration → API Summary (read only): the public endpoints, their auth key, and whether each key is set on this
 // site. Only "Set" or "Not set" is shown; no part of a key is displayed.
 import { useEffect, useState } from "react";
@@ -23,7 +24,7 @@ export function ApiSummaryPage() {
     <section aria-label="API Summary">
       <h2 className="card-title">API Summary</h2>
       <p className="muted small">
-        {data ? `${data.endpointTotal} endpoints across ${data.categories.length} categories.` : "Loading…"} Read only; keys are never shown.
+        {data ? `${data.endpointTotal} endpoints across ${data.categories.length} categories.` : <Spinner inline />} Read only; keys are never shown.
       </p>
       {error && <p className="error">{error}</p>}
 

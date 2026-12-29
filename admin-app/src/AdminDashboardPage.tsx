@@ -1,3 +1,4 @@
+import { Spinner } from "./Spinner";
 // Admin → Admin Dashboard (read only): class counts and learners in ongoing classes, from this site's own records.
 // Trainer counts are not shown yet (they need the trainer-matching rules).
 import { useEffect, useState } from "react";
@@ -16,7 +17,7 @@ export function AdminDashboardPage({ title = "Admin Dashboard" }: { title?: stri
   return (
     <section aria-label={title}>
       <h2 className="card-title">{title}</h2>
-      <p className="muted small">{data ? `Classes as at ${data.today}, from this site's own records.` : "Loading…"}</p>
+      {data ? <p className="muted small">{`Classes as at ${data.today}, from this site's own records.`}</p> : <Spinner />}
       {error && <p className="error">{error}</p>}
 
       <div className="row-end" style={{ gap: 14, flexWrap: "wrap", alignItems: "stretch" }}>

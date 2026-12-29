@@ -11,6 +11,7 @@ import { BillingHistoryPage } from "./BillingHistoryPage";
 import { CertificateHistoryPage } from "./CertificateHistoryPage";
 import { CredentialsPage } from "./CredentialsPage";
 import { HelpSupportPage, ProfilePage } from "./AccountPages";
+import { Spinner } from "./Spinner";
 import { CalendarPage } from "./CalendarPage";
 import { RegistrationsPage } from "./RegistrationsPage";
 import { CoursesPage } from "./CoursesPage";
@@ -73,7 +74,7 @@ export function App() {
     load();
   }, [load]);
 
-  if (phase.kind === "loading") return <div className="login-wrap muted">Loading…</div>;
+  if (phase.kind === "loading") return <div className="login-wrap"><Spinner /></div>;
   if (phase.kind === "signed-out") return <LoginPage onSignedIn={load} />;
   if (phase.kind === "pick-role") return <RolePicker me={phase.me} onChosen={load} onSignOut={() => { api.logout().then(load); }} />;
   return <Shell me={phase.me} nav={phase.nav} onRoleChanged={load} onSignOut={() => { api.logout().then(load); }} />;
@@ -240,7 +241,7 @@ function ToolGroupItem({ item, active, onSelect }: { item: NavItem; active: bool
       {open && (
         <div className="nav-sub">
           {error && <span className="nav-sub-note">{error}</span>}
-          {!error && tools === null && <span className="nav-sub-note">Loading…</span>}
+          {!error && tools === null && <Spinner inline label="Loading…" />}
           {tools?.map((tool) => (
             <a key={tool.url} className="nav-sub-item" href={tool.url} target="_blank" rel="noopener noreferrer">{tool.label}</a>
           ))}

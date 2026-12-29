@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ApiError, credentialsApi } from "./api";
 import type { CredentialItemDto } from "./api";
+import { Spinner } from "./Spinner";
 
 export function CredentialsPage() {
   const [items, setItems] = useState<CredentialItemDto[] | null>(null);
@@ -24,6 +25,7 @@ export function CredentialsPage() {
       <p className="muted small">Shows only whether each key is set. Keys are changed on the server, never here.</p>
 
       {error && <p className="msg-error" role="alert">{error}</p>}
+      {!items && !error && <Spinner />}
 
       <div className="table-wrap">
         <table className="data-table">

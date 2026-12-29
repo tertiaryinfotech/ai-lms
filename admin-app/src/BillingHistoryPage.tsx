@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { ApiError, billingApi } from "./api";
 import type { BillingHistoryDto } from "./api";
+import { Spinner } from "./Spinner";
 
 const money = (value: number) => value.toLocaleString("en-SG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -24,6 +25,7 @@ export function BillingHistoryPage() {
       </div>
 
       {error && <p className="msg-error" role="alert">{error}</p>}
+      {!data && !error && <Spinner />}
 
       <div className="kpi-row">
         <div className="kpi"><span className="kpi-label">Total Billed</span><span className="kpi-value">{money(data?.totals.billed ?? 0)}</span></div>

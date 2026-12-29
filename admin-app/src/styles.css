@@ -293,3 +293,10 @@ button, input, select { font: inherit; color: inherit; }
 .cal-holiday { font-size: 10.5px; color: var(--amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .add-learner { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; margin: 8px 0 12px; }
 .add-learner .msg-error { grid-column: 1 / -1; }
+
+/* Loading spinner (Spinner.tsx) */
+.spinner-block { display: flex; align-items: center; gap: 10px; padding: 16px 0; }
+.spinner-inline { display: inline-flex; align-items: center; gap: 8px; }
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--b2); border-top-color: var(--blue); animation: spin .8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }

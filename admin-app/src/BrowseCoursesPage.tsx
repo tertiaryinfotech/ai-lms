@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ApiError, browseApi } from "./api";
 import type { CourseListDto } from "./api";
 import { Pager } from "./Pager";
+import { Spinner } from "./Spinner";
 
 export function BrowseCoursesPage() {
   const [query, setQuery] = useState("");
@@ -38,6 +39,7 @@ export function BrowseCoursesPage() {
       </div>
 
       {error && <p className="msg-error" role="alert">{error}</p>}
+      {!data && !error && <Spinner />}
 
       <div className="table-wrap">
         <table className="data-table">

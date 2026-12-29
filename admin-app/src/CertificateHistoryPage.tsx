@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { ApiError, certificateHistoryApi } from "./api";
 import type { CertificateHistoryDto } from "./api";
+import { Spinner } from "./Spinner";
 
 const fmtDate = (value: string) => {
   const d = new Date(`${value}T12:00:00Z`);
@@ -29,6 +30,7 @@ export function CertificateHistoryPage() {
       </div>
 
       {error && <p className="msg-error" role="alert">{error}</p>}
+      {!data && !error && <Spinner />}
 
       <div className="table-wrap">
         <table className="data-table">

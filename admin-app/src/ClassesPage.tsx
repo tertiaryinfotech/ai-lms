@@ -1,3 +1,4 @@
+import { Spinner } from "./Spinner";
 // Class lists (All / Ongoing / Upcoming / Completed) and the class page with its roster. Read-only in this step.
 // Rules match admin-api src/classes.ts (PHP rolemanager/classes.phtml and class-details.phtml).
 import { useEffect, useState } from "react";
@@ -170,7 +171,7 @@ function ClassDetailView({ runId, onBack }: { runId: number; onBack: () => void 
         />
       )}
       {error && <p className="msg-error" role="alert">{error}</p>}
-      {!data && !error && <p className="muted">Loading…</p>}
+      {!data && !error && <Spinner />}
 
       {data && (
         <>
