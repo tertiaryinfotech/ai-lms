@@ -1,0 +1,166 @@
+
+
+                        
+                        
+<style>
+.tc-contact{max-width:680px;margin:0 auto;}
+.tc-contact .tc-hero{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%);color:#fff;border-radius:14px;padding:28px 28px;margin-bottom:22px;box-shadow:0 10px 30px rgba(30,58,138,.18);}
+.tc-contact .tc-hero h1{color:#fff;margin:0 0 8px;font-size:28px;line-height:1.2;font-weight:700;}
+.tc-contact .tc-hero p{color:#dbeafe;margin:0;font-size:15px;line-height:1.55;}
+.tc-contact .tc-hero ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;}
+.tc-contact .tc-hero ul li{color:#e0e7ff;font-size:13px;display:inline-flex;align-items:center;gap:6px;}
+.tc-contact .tc-hero ul li::before{content:"";width:16px;height:16px;background:#22c55e;border-radius:50%;display:inline-block;position:relative;}
+.tc-contact .tc-hero ul li{position:relative;padding-left:22px;}
+.tc-contact .tc-hero ul li::after{content:"";position:absolute;left:4px;top:50%;width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-70%) rotate(-45deg);}
+
+.tc-contact .tc-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:26px 28px;box-shadow:0 4px 14px rgba(15,23,42,.04);}
+.tc-contact .tc-card h2{font-size:20px;font-weight:700;color:#0f172a;margin:0 0 18px;padding:0;border:0;}
+
+.tc-contact form ul.form-list{list-style:none;padding:0;margin:0;}
+.tc-contact form ul.form-list li{margin:0 0 14px;background:transparent;border:0;padding:0;}
+.tc-contact form ul.form-list li.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.tc-contact form ul.form-list li.fields .field{margin:0;}
+.tc-contact form label{display:block;font-weight:600;color:#0f172a;font-size:13.5px;margin:0 0 6px;}
+.tc-contact form label.required em{color:#e11d48;font-style:normal;margin-right:3px;}
+.tc-contact form .input-box{width:100%;}
+.tc-contact form input.input-text,
+.tc-contact form textarea.input-text{
+  width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid #d1d5db;border-radius:10px;
+  font-size:14.5px;color:#0f172a;background:#fff;transition:border-color .15s ease,box-shadow .15s ease;
+  font-family:inherit;line-height:1.4;height:auto !important;
+}
+.tc-contact form input.input-text:focus,
+.tc-contact form textarea.input-text:focus{
+  outline:0;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.14);
+}
+.tc-contact form input.input-text::placeholder,
+.tc-contact form textarea.input-text::placeholder{color:#9ca3af;}
+.tc-contact form textarea.input-text{min-height:140px;resize:vertical;width:100% !important;}
+
+.tc-contact .buttons-set{margin-top:18px;padding:0;border:0;text-align:left;display:flex;flex-direction:column;gap:10px;}
+.tc-contact .buttons-set p.required{color:#6b7280;font-size:12.5px;margin:0;}
+.tc-contact .buttons-set .error{color:#dc2626;font-size:13px;line-height:1.5;min-height:0;}
+.tc-contact .buttons-set .error:empty{display:none;}
+.tc-contact button.tc-submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%);
+  color:#fff;border:0;border-radius:12px;padding:14px 28px;
+  font-size:15.5px;font-weight:700;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 8px 18px rgba(30,58,138,.28);
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+  width:auto;align-self:flex-start;min-width:200px;
+}
+.tc-contact button.tc-submit:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(30,58,138,.34);filter:brightness(1.05);}
+.tc-contact button.tc-submit:active{transform:translateY(0);box-shadow:0 6px 14px rgba(30,58,138,.28);}
+.tc-contact button.tc-submit svg{width:18px;height:18px;}
+
+.tc-contact .tc-trust{color:#6b7280;font-size:12.5px;margin:10px 0 0;display:inline-flex;align-items:center;gap:6px;}
+.tc-contact .tc-trust svg{width:14px;height:14px;color:#22c55e;}
+
+@media (max-width:600px){
+  .tc-contact form ul.form-list li.fields{grid-template-columns:1fr;}
+  .tc-contact .tc-hero{padding:22px 20px;}
+  .tc-contact .tc-hero h1{font-size:23px;}
+  .tc-contact .tc-card{padding:20px 18px;}
+  .tc-contact button.tc-submit{width:100%;}
+}
+</style>
+<div id="messages_product_view">{{CONTACT_RESULT}}</div>
+<div class="page-title">
+    <h1>Contact Us</h1>
+</div>
+<div class=" grid12-12">
+<div class=" grid12-6">
+
+<div class="tc-contact">
+
+    <div class="tc-hero">
+    <h1>Talk to us about WSQ, CASL, IBF fundings & SkillsFuture Credit eligibility</h1>
+    <p>Ask about WSQ, CASL or IBF-accredited courses, claim SkillsFuture Credit, or get help shortlisting the right programme. Our training consultants reply within one business day.</p>
+    <ul>
+            <li>WSQ, CASL & IBF course advice</li>
+            <li>SkillsFuture Credit & subsidy guidance</li>
+            <li>Group & in-house training</li>
+          </ul>
+  </div>
+
+  <div class="tc-card">
+    <h2>Send us a Message</h2>
+
+    <form action="/local-storefront/contact" name="contactForm" id="contactForm" method="post" data-local-form>
+      
+      <ul class="form-list">
+        <li class="fields">
+          <div class="field">
+            <label for="name" class="required"><em>*</em>Name</label>
+            <div class="input-box">
+              <input name="name" id="name" required maxlength="150" placeholder="Your full name" value="" class="input-text required-entry" type="text" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email" class="required"><em>*</em>Email</label>
+            <div class="input-box">
+              <input name="email" id="email" required maxlength="254" placeholder="you@example.com" value="" class="input-text required-entry validate-email" type="email" />
+            </div>
+          </div>
+        </li>
+        <li class="fields">
+          <div class="field">
+            <label for="company">Company</label>
+            <div class="input-box">
+              <input name="company" id="company" maxlength="150" placeholder="Optional" class="input-text" type="text" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="telephone" class="required"><em>*</em>Telephone</label>
+            <div class="input-box">
+              <input name="telephone" id="telephone" required maxlength="50" placeholder="+65 9XXX XXXX" value="" class="input-text required-entry" type="tel" />
+            </div>
+          </div>
+        </li>
+        <li class="fields">
+          <div class="field">
+            <label for="courses">Which Course Are You Interested In?</label>
+            <div class="input-box">
+              <input name="courses" id="courses" maxlength="250" placeholder="e.g. Python, ChatGPT, WSQ Data Analytics…" class="input-text" type="text" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="course_code">Course Code (optional)</label>
+            <div class="input-box">
+              <input name="course_code" id="course_code" maxlength="100" placeholder="e.g. TGS-2024045801" class="input-text" type="text" />
+            </div>
+          </div>
+        </li>
+        <li class="wide">
+          <label for="comment" class="required"><em>*</em>Message</label>
+          <div class="input-box">
+            <textarea name="comment" id="comment" required maxlength="5000" placeholder="Tell us about your goals, preferred dates, or any questions…" class="required-entry input-text" rows="5"></textarea>
+          </div>
+        </li>
+      </ul>
+
+      <div class="buttons-set">
+        <p class="required">* Required fields</p>
+        <div id="error" class="error" data-form-error role="alert" hidden></div>
+        <input type="text" name="hideit" id="hideit" value="" style="display:none !important;" />
+        {{TURNSTILE}}
+                <button type="submit" id="tc-submit-btn" title="Send Message"
+                class="tc-submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message        </button>
+        <p class="tc-trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          We reply within 1 business day. Your details stay private.        </p>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+
+</div>
+<div class=" grid12-6">{{CONTACTS_BLOCK}}</div>
+</div>
+
+                    

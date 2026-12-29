@@ -1,0 +1,40 @@
+<script>
+(function(){
+	var box = document.currentScript.previousElementSibling;
+	if (!box) return;
+	var tabs = box.querySelectorAll('.recommended-tab');
+	var panels = box.querySelectorAll('.recommended-panel');
+	// Owl Carousel 1.x measures width at init time; sliders living inside a
+	// display:none tab read width=0 and fall back to a single column. When a
+	// tab is activated we trigger an Owl refresh so the carousel re-measures
+	// against the now-visible panel.
+	function refreshSliders(panel) {
+		if (!window.jQuery) return;
+		var sliders = panel.querySelectorAll('.itemslider');
+		sliders.forEach(function(el){
+			var $el = window.jQuery(el);
+			var data = $el.data('owlCarousel');
+			if (data) {
+				if (typeof data.reinit === 'function') {
+					data.reinit();
+				} else if (typeof $el.trigger === 'function') {
+					$el.trigger('owl.refresh');
+				}
+			}
+		});
+	}
+	tabs.forEach(function(t){
+		t.addEventListener('click', function(){
+			tabs.forEach(function(x){ x.classList.remove('is-active'); x.setAttribute('aria-selected','false'); });
+			panels.forEach(function(x){ x.classList.remove('is-active'); });
+			t.classList.add('is-active');
+			t.setAttribute('aria-selected','true');
+			var target = document.getElementById(t.getAttribute('data-target'));
+			if (target) {
+				target.classList.add('is-active');
+				refreshSliders(target);
+			}
+		});
+	});
+})();
+</script>

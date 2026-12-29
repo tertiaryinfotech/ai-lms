@@ -1,0 +1,99 @@
+<div id="customer_info_tabs_account_content"><div class="entry-edit">
+    <div class="entry-edit-head">
+    <h4 class="icon-head head-edit-form fieldset-legend">Account Information</h4>
+    <div class="form-buttons"></div>
+</div>
+    <div class="fieldset " id="_accountbase_fieldset">
+    <div class="hor-scroll">
+                        <table cellspacing="0" class="form-list">
+            <tbody>
+                <tr>
+        <td class="label"><label for="_accountwebsite_id">Associate to Website <span class="required">*</span></label></td>
+    <td class="value">
+        <div class="store-scope">
+            <select id="_accountwebsite_id" name="website_id" class="required-entry required-entry select" disabled="disabled">{{WEBSITE_ID_OPTIONS}}</select>                    </div>
+            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountcreated_in">Created From</label></td>
+    <td class="value">
+        <input id="_accountcreated_in" name="created_in" value="{{CREATED_IN}}" class=" input-text" type="text" disabled="disabled">            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountgroup_id">Group <span class="required">*</span></label></td>
+    <td class="value">
+        <select id="_accountgroup_id" name="group_id" class="required-entry required-entry select">{{GROUP_ID_OPTIONS}}</select>                    <br>
+            <input id="disable_auto_group_change" {{GROUP_CHECKED}} name="disable_auto_group_change" type="checkbox" value="1">
+            <label for="disable_auto_group_change">Disable Automatic Group Change Based on VAT ID</label>
+                    </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountprefix">Prefix</label></td>
+    <td class="value">
+        <input id="_accountprefix" name="prefix" value="{{PREFIX}}" class=" input-text" type="text">            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountfirstname">First Name</label></td>
+    <td class="value">
+        <input id="_accountfirstname" name="firstname" value="{{FIRSTNAME}}" class=" input-text" type="text">            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountmiddlename">Middle Name/Initial</label></td>
+    <td class="value">
+        <input id="_accountmiddlename" name="middlename" value="{{MIDDLENAME}}" class=" input-text" type="text">            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountlastname">Last Name</label></td>
+    <td class="value">
+        <input id="_accountlastname" name="lastname" value="{{LASTNAME}}" class=" input-text" type="text">            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountsuffix">Suffix</label></td>
+    <td class="value">
+        <input id="_accountsuffix" name="suffix" value="{{SUFFIX}}" class=" input-text" type="text">            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountemail">Email</label></td>
+    <td class="value">
+        <input id="_accountemail" name="email" value="{{EMAIL}}" class="validate-email input-text" type="text">            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountdob">Date Of Birth</label></td>
+    <td class="value">
+        <input name="dob" id="_accountdob" value="{{DOB}}" class=" input-text" type="text" style="width:110px !important;">
+                        </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accounttaxvat">Tax/VAT Number</label></td>
+    <td class="value">
+        <input id="_accounttaxvat" name="taxvat" value="{{TAXVAT}}" class=" input-text" type="text">            </td>
+    </tr>
+<tr>
+        <td class="label"><label for="_accountgender">Gender</label></td>
+    <td class="value">
+        <select id="_accountgender" name="gender" class=" select">{{GENDER_OPTIONS}}</select>            </td>
+    </tr>
+            </tbody>
+        </table>
+            </div>
+        </div>
+<div class="entry-edit-head">
+    <h4 class="icon-head head-edit-form fieldset-legend">Password Management</h4>
+    <div class="form-buttons"></div>
+</div>
+    <div class="fieldset " id="_accountpassword_fieldset">
+    <div class="hor-scroll">
+                        <table cellspacing="0" class="form-list">
+            <tbody>
+                <tr><td class="label"><label for="_accountnew_password">New Password</label>
+</td><td class="value"><input id="_accountnew_password" name="new_password" value class="validate-new-password min-pass-length-7 input-text" type="password">
+<p class="note"><span>Password must be at least of 7 characters.</span></p><p id="email-passowrd-warning" style="display:none;" class="note"><span>Warning: email containing password in plaintext will be sent.</span></p></td></tr>
+<tr><td class="label"><label>&nbsp;</label></td><td class="value">or</td></tr>
+
+
+<tr>            </tr></tbody>
+        </table>
+            </div>
+        </div>
+</div>
+</div>

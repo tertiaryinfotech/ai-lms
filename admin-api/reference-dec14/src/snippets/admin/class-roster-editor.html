@@ -1,0 +1,29 @@
+<tr id="alm-row" class="alm-row" data-roster-run="{{RUN}}" inert>
+    <td colspan="6">
+        <div class="alm-inline">
+            <div class="alm-tabs">
+                <button type="button" id="alm-tab-add" class="alm-tab active" data-roster-panel="add">Add Learner</button>
+                <button type="button" id="alm-tab-view" class="alm-tab" data-roster-panel="view">View / Remove Learners (<span id="alm-count">{{COUNT}}</span>)</button>
+            </div>
+            <form id="alm-panel-add">
+                <div class="alm-mode-row">
+                    <button type="button" class="alm-mode-btn active" data-roster-mode="select">Select from list</button>
+                    <button type="button" class="alm-mode-btn" data-roster-mode="manual">Enter manually</button>
+                </div>
+                <div id="alm-input-select-wrap" style="position:relative;">
+                    <label class="alm-field-label" for="alm-input-select">Learner<span class="req">*</span></label>
+                    <input id="alm-input-select" type="search" class="alm-input" autocomplete="off" placeholder="— Search learner by name or email —">
+                    <div id="alm-results" class="alm-results"></div>
+                </div>
+                <label id="alm-input-manual-wrap" class="alm-field-label" hidden>Learner email
+                    <input id="alm-input-manual" type="email" class="alm-input" placeholder="learner@example.com" disabled required>
+                </label>
+                <div class="alm-foot">
+                    <button type="submit" class="alm-btn-primary">Add Learner</button>
+                </div>
+            </form>
+            <div id="alm-panel-view" hidden><div id="alm-current-list">{{LEARNERS}}</div></div>
+            <p id="alm-result" role="status"></p>
+        </div>
+    </td>
+</tr>

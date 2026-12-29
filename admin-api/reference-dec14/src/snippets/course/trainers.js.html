@@ -1,0 +1,15 @@
+<script>
+(function () {
+    var root = document.getElementById('trainers');
+    if (!root || root.getAttribute('data-acc') === '1') { return; }
+    root.setAttribute('data-acc', '1');
+    root.addEventListener('click', function (e) {
+        var head = e.target.closest ? e.target.closest('.tacc-head') : null;
+        if (!head) { return; }
+        var item = head.parentNode;
+        var open = item.className.indexOf('is-open') !== -1;
+        item.className = open ? 'tacc-item' : 'tacc-item is-open';
+        head.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+})();
+</script>

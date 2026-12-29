@@ -1,0 +1,54 @@
+<div class="att-card" id="att-roster-card" data-run="{{RUN}}" data-active="{{ACTIVE}}" inert>
+        
+        
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div id="att-sess-tabs" style="display:flex;gap:6px;flex-wrap:wrap;">{{SESSIONS}}</div>
+            <div style="flex-shrink:0;display:flex;align-items:center;gap:8px;">
+                <a class="att-btn att-btn-ghost" href="{{REFRESH}}" id="att-refresh-btn">Refresh</a>
+                
+            </div>
+        </div>
+
+        
+        
+
+        
+        
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;"><a class="att-btn att-btn-ghost" id="att-export-session" href="{{EXPORT_SESSION}}">Download Session (.xlsx)</a> <a class="att-btn att-btn-ghost" href="{{EXPORT_ALL}}">Download All Sessions (.xlsx)</a></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="att-counter att-c-present">Present: <span id="att-cnt-present">{{PRESENT}}</span></span>
+                <span class="att-counter att-c-absent">Absent: <span id="att-cnt-absent">{{ABSENT}}</span></span>
+                <span class="att-counter att-c-total">Total: <span id="att-cnt-total">{{TOTAL}}</span></span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                                <button type="button" id="att-bulk-present" class="att-btn att-btn-green" disabled>Mark Present</button>
+                <button type="button" id="att-bulk-absent" class="att-btn att-btn-danger" disabled>Mark Absent</button>
+                <button type="button" class="att-btn att-btn-green" id="att-all-present">All Present</button>
+                <button type="button" class="att-btn att-btn-ghost" id="att-open-add">+ Add Learner</button>
+                            </div>
+        </div>
+
+        
+        
+
+        <div style="overflow-x:auto;">
+        <table class="att-table" id="att-table">
+            <thead>
+                <tr>
+                    <th style="width:34px;"><input type="checkbox" id="att-sel-all" style="width: 15px; height: 15px; accent-color: rgb(37, 99, 235); cursor: pointer;" title="Select all" aria-label="Select all learners"></th>                    <th style="width:40px;">#</th>
+                    <th>Learner</th>
+                    <th>Email</th>
+                    <th style="width:150px;">Attendance</th>
+                                        <th>Reason of Absence</th><th style="width:60px;"></th>                </tr>
+            </thead>
+            {{ROWS}}
+        </table>
+        </div>
+
+                <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--b1, #1e293b);">
+            {{CORRECTION}}<span id="att-save-status" class="att-status" role="status"></span>
+                        <button type="button" id="att-save-btn" class="att-btn att-btn-primary">Save Attendance</button>
+        </div>
+        
+            <dialog id="att-add-modal" class="att-modal-box" aria-labelledby="att-add-title"><form id="att-add-form"><h3 id="att-add-title">Add Learner</h3><p class="note">Enter the learner’s name and email. An account will be created if needed.</p><p><label>Name <input class="att-reason" name="learner_name" required maxlength="255"></label></p><p><label>Email <input class="att-reason" type="email" name="learner_email" required maxlength="128"></label></p><p id="att-add-status" role="status"></p><div class="att-modal-actions"><button type="button" id="att-close-add" class="att-btn att-btn-ghost">Cancel</button> <button type="submit" class="att-btn att-btn-primary">Add Learner</button></div></form></dialog></div>

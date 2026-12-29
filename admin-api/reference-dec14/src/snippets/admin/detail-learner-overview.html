@@ -1,0 +1,59 @@
+<div id="customer_info_tabs_customer_edit_tab_view_content"><div class="entry-edit">
+    <div class="entry-edit-head"><h4 class="icon-head head-customer-view">Personal Information</h4></div>
+    <fieldset>
+        <table cellspacing="2" class="box-left">
+            <tbody><tr>
+                <td><strong>Last Logged In:</strong></td>
+                <td>{{LAST_LOGIN}}</td>
+            </tr>
+                        <tr>
+                <td><strong>Confirmed email:</strong></td>
+                <td>{{CONFIRMED}}</td>
+            </tr>
+            <tr>
+                <td><strong>Account Created on:</strong></td>
+                <td>{{CREATED}}</td>
+            </tr>
+                        <tr>
+                <td><strong>Account Created in:</strong></td>
+                <td>{{STORE}}</td>
+            </tr>
+            <tr>
+                <td><strong>Customer Group:</strong></td>
+                <td>{{GROUP}}</td>
+            </tr>
+        </tbody></table>
+        <address class="box-right"><strong>Default Billing Address</strong><br>{{BILLING}}</address>
+    </fieldset>
+</div>
+<div class="entry-edit">
+    <div class="entry-edit-head"><h4 class="icon-head head-customer-sales-statistics">Sales Statistics</h4></div>
+    <div class="grid">
+        <table cellspacing="0" class="data">
+            <thead>
+                <tr class="headings">
+                    <th>Website</th>
+                    <th>Store</th>
+                    <th>Store View</th>
+                    <th>Lifetime Sales</th>
+                    <th>Average Sale</th>
+                </tr>
+            </thead>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="label"><strong><big>All Store Views</big></strong></td>
+                    <td class="emph"><strong><big><span class="price">{{LIFETIME}}</span></big></strong></td>
+                    <td class="emph"><strong><big><span class="price">{{AVERAGE}}</span></big></strong></td>
+                </tr>
+            </tfoot>
+                        <tbody>
+                {{SALES_ROWS}}
+            </tbody>
+                    </table>
+    </div>
+</div>
+<div class="clear"></div>
+<br>
+{{ACTIVITY}}
+
+</div>

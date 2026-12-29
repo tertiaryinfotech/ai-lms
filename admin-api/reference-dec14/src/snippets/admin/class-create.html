@@ -1,0 +1,190 @@
+<div id="dash-panel-createclass">
+<div class="cnc-wrap">
+    <div class="al-header">
+        <h1 class="al-title" data-mmd-page-icon="1"><span class="mmd-page-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>Create New Class</h1>
+        <a class="al-back-link" href="/adminlogin/dashboard/">Back to Dashboard</a>
+    </div>
+
+    <form id="cnc-form" autocomplete="off" method="post" inert>
+
+        
+        <div class="cnc-card">
+            <h3 class="cnc-card-title">Basic Information</h3>
+            <div class="cnc-row">
+                <div class="cnc-field cnc-field-full">
+                    <label class="cnc-label" for="cnc-ref"><span class="cnc-req">*</span> Course Reference Number</label>
+                    <input type="text" id="cnc-ref" class="cnc-input" placeholder="e.g. TGS-2025053209" required style name="course_sku">
+                </div>
+            </div>
+            <div class="cnc-row">
+                <div class="cnc-field cnc-field-full">
+                    <label class="cnc-label" for="cnc-course-select">Or Select from Available Courses</label>
+                    <select id="cnc-course-select" class="cnc-select"><option value="">Select a course...</option>{{COURSES}}</select>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="cnc-card">
+            <h3 class="cnc-card-title">Registration Dates</h3>
+            <div class="cnc-row">
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-reg-open">Opening Registration Date</label>
+                    <input type="date" id="cnc-reg-open" class="cnc-input" value="{{TODAY}}" style name="reg_open_date">
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-reg-close">Closing Registration Date</label>
+                    <input type="date" id="cnc-reg-close" class="cnc-input" style name="reg_close_date">
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="cnc-card">
+            <h3 class="cnc-card-title">Course Dates &amp; Times</h3>
+            <div class="cnc-row">
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-start"><span class="cnc-req">*</span> Course Start Date</label>
+                    <input type="date" id="cnc-start" class="cnc-input" required style name="start_date">
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-end"><span class="cnc-req">*</span> Course End Date</label>
+                    <input type="date" id="cnc-end" class="cnc-input" required style name="end_date">
+                </div>
+            </div>
+            <div class="cnc-row" style="margin-top:12px;">
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-start-time"><span class="cnc-req">*</span> Start Time</label>
+                    <input type="time" id="cnc-start-time" class="cnc-input" required style name="start_time">
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-end-time"><span class="cnc-req">*</span> End Time</label>
+                    <input type="time" id="cnc-end-time" class="cnc-input" required style name="end_time">
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="cnc-card">
+            <h3 class="cnc-card-title">Venue Information</h3>
+            <div class="cnc-row-3">
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-venue-block">Block</label>
+                    <input type="text" id="cnc-venue-block" class="cnc-input" style name="venue_block">
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-venue-street">Street</label>
+                    <input type="text" id="cnc-venue-street" class="cnc-input" style name="venue_street">
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-venue-building">Building</label>
+                    <input type="text" id="cnc-venue-building" class="cnc-input" style name="venue_building">
+                </div>
+            </div>
+            <div class="cnc-row-4">
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-floor">Floor</label>
+                    <input type="text" id="cnc-floor" class="cnc-input" style name="venue_floor">
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-unit">Unit</label>
+                    <input type="text" id="cnc-unit" class="cnc-input" style name="venue_unit">
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-postal">Postal Code</label>
+                    <input type="text" id="cnc-postal" class="cnc-input" style name="postal_code">
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-room">Room</label>
+                    <input type="text" id="cnc-room" class="cnc-input" style name="room">
+                </div>
+            </div>
+            <div class="cnc-row">
+                <div class="cnc-field cnc-field-full">
+                    <label class="cnc-label" for="cnc-wheelchair">Wheelchair Accessible</label>
+                    <select id="cnc-wheelchair" class="cnc-select" name="wheelchair">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="cnc-card">
+            <h3 class="cnc-card-title">Course Admin Details</h3>
+            <div class="cnc-row">
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-mode"><span class="cnc-req">*</span> Mode of Training</label>
+                    <select id="cnc-mode" class="cnc-select" required name="mode_of_training">
+                        <option value="1">1 – Classroom Facilitated Training</option>
+                        <option value="2">2 – Synchronous e-Learning</option>
+                        <option value="3">3 – Asynchronous e-Learning</option>
+                        <option value="4">4 – Blended Learning</option>
+                    </select>
+                </div>
+                <div class="cnc-field">
+                    <label class="cnc-label" for="cnc-admin-email">Course Admin Email</label>
+                    <input type="email" id="cnc-admin-email" class="cnc-input" placeholder="admin@example.com" style name="admin_email">
+                </div>
+            </div>
+            <div class="cnc-row">
+                <div class="cnc-field cnc-field-full">
+                    <label class="cnc-label" for="cnc-virtual-link">Virtual Class Link</label>
+                    <input type="url" id="cnc-virtual-link" class="cnc-input" placeholder="https://zoom.us/…" style name="virtual_link">
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="cnc-card">
+            <h3 class="cnc-card-title">Vacancy</h3>
+            <div class="cnc-row">
+                <div class="cnc-field cnc-field-full">
+                    <label class="cnc-label" for="cnc-vacancy"><span class="cnc-req">*</span> Course Vacancy</label>
+                    <select id="cnc-vacancy" class="cnc-select" required name="vacancy">
+                        <option value="A">A – Available</option>
+                        <option value="L">L – Limited</option>
+                        <option value="F">F – Fully Booked</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <hr class="cnc-divider">
+
+        
+        <div class="cnc-optional-card">
+            <h3 class="cnc-card-title">Optional</h3>
+            <div class="cnc-optional-row">
+                <input type="checkbox" id="cnc-opt-trainer" style>
+                <label for="cnc-opt-trainer"><strong>Add Trainer to Candidates</strong><span> (Adds a trainer to this course's candidate list — send an invitation afterwards to confirm them)</span></label>
+            </div>
+        </div>
+
+        <div id="cnc-trainer-section" style="display:none;">
+            <div class="cnc-card" style="margin-top:0;">
+                <h3 class="cnc-card-title">Trainer</h3>
+                <div class="cnc-row">
+                    <div class="cnc-field cnc-field-full">
+                        <label class="cnc-label" for="cnc-trainer-search">Trainer</label>
+                        <div class="cnc-trainer-wrap">
+                            <input type="text" id="cnc-trainer-search" class="cnc-input" placeholder="Type to search trainers..." autocomplete="off" style list="cnc-trainer-list">
+                            <datalist id="cnc-trainer-list">{{TRAINERS}}</datalist>
+                            <input type="hidden" id="cnc-trainer-id" value style name="trainer_user_id">
+                        </div>
+                        <div class="cnc-help">258 trainers available.</div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cnc-actions">
+            <a class="cnc-btn cnc-btn-cancel" href="/adminlogin/dashboard/">Cancel</a>
+            <button type="submit" class="cnc-btn cnc-btn-primary">Create Class</button>
+        </div><p id="cnc-result" role="status"></p>
+    </form>
+</div>
+
+</div>

@@ -1,0 +1,20 @@
+<tr id="cls-expand-{{RUN}}" data-expand-for="{{RUN}}" style="background: var(--d1, #131929);" hidden>
+                <td colspan="12" style="padding:0;border-top:none;">
+                    <div style="padding:14px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--b1, #1e293b);">
+                        
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <span style="color:var(--t5, #64748b);font-size:12px;font-weight:600;white-space:nowrap;">Send invitation:</span>
+                            <select id="cls-sel-{{RUN}}" style="background:var(--d1, #0f172a);color:var(--t2, #cbd5e1);border:1px solid var(--b1, #334155);border-radius:6px;padding:5px 8px;font-size:12px;max-width:190px;"><option value="">— Next in queue —</option>{{OPTIONS}}</select>
+                            <button id="cls-invite-btn-{{RUN}}" type="button" style="padding:5px 12px;background:rgba(16,185,129,.15);color:var(--green, #10b981);border:1px solid rgba(16,185,129,.3);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">
+                                Invite Next
+                            </button>
+                            <span id="cls-inv-status-{{RUN}}" style="font-size:11px;color:var(--t5, #64748b);"></span>
+                        </div>
+                        
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <button id="cls-pause-btn-{{RUN}}" type="button" data-value="{{PAUSE}}" style="padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #334155;background:transparent;color:#64748b;" data-flag="invitation_paused">{{PAUSE_LABEL}}</button>
+                            <button id="cls-block-btn-{{RUN}}" type="button" data-value="{{BLOCK}}" style="padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #334155;background:transparent;color:#64748b;" data-flag="invitation_replies_blocked">{{BLOCK_LABEL}}</button>
+                        </div>
+                    </div>
+                </td>
+            </tr>

@@ -1,0 +1,79 @@
+<script type="text/javascript">
+    /* Promote syllabus topic headings to <h3> for proper heading semantics.
+       A topic heading is a <p> whose entire content is a single <strong>
+       (e.g. <p><strong>LU1: ...</strong></p>). Italic item rows (<p><em>)
+       and list items are deliberately left untouched. Runs synchronously
+       right after the card above, so the swap lands before first paint. */
+    (function () {
+        var s = document.currentScript;
+        var card = s ? s.previousElementSibling : null;
+        while (card && !(card.classList && card.classList.contains('course-policy-card--learning'))) {
+            card = card.previousElementSibling;
+        }
+        var std = card ? card.querySelector('.course-policy-card__body.std') : null;
+        if (!std) {
+            std = document.querySelector('#acctab-description + .panel .course-policy-card--learning .std');
+        }
+        if (!std) { return; }
+        var ps = std.querySelectorAll('p');
+        for (var i = 0; i < ps.length; i++) {
+            var p = ps[i], strong = p.querySelector('strong');
+            if (strong
+                && strong.textContent.trim() !== ''
+                && p.textContent.trim() === strong.textContent.trim()) {
+                var h3 = document.createElement('h3');
+                h3.className = 'course-topic-h3';
+                h3.innerHTML = strong.innerHTML;
+                p.parentNode.replaceChild(h3, p);
+            }
+        }
+
+        /* Some descriptions author topic headings as bare <h3>Topic N: …</h3>
+           with no class, so the teal-dot card CSS (keyed on
+           h3.course-topic-h3) never matches and the rows render bullet-less.
+           Tag every unclassed <h3> in the card so all markup shapes share the
+           same bullet treatment. */
+        var h3s = std.querySelectorAll('h3:not(.course-topic-h3)');
+        for (var i = 0; i < h3s.length; i++) {
+            h3s[i].className = (h3s[i].className ? h3s[i].className + ' ' : '') + 'course-topic-h3';
+        }
+
+        /* Legacy descriptions use <p>• …</p> (often wrapped in <em>) instead
+           of <ul><li>…</li></ul>, which bypasses the green-bullet card CSS.
+           Group consecutive bullet <p>s into a single <ul>, strip the leading
+           bullet glyph, and unwrap a surrounding <em>/<i> so the text isn't
+           italic. */
+        var BULLET_RE = /^\s*[•·●◦⁃∙]\s*/;
+        var children = Array.prototype.slice.call(std.children);
+        var run = null;
+        function flush() {
+            if (!run || run.items.length === 0) { run = null; return; }
+            var ul = document.createElement('ul');
+            for (var k = 0; k < run.items.length; k++) {
+                var li = document.createElement('li');
+                li.innerHTML = run.items[k];
+                ul.appendChild(li);
+            }
+            run.anchor.parentNode.insertBefore(ul, run.anchor);
+            for (var k = 0; k < run.nodes.length; k++) {
+                run.nodes[k].parentNode.removeChild(run.nodes[k]);
+            }
+            run = null;
+        }
+        for (var i = 0; i < children.length; i++) {
+            var node = children[i];
+            if (node.tagName !== 'P') { flush(); continue; }
+            var inner = node.innerHTML;
+            var unwrap = inner.match(/^\s*<(em|i)>([\s\S]*)<\/\1>\s*$/i);
+            if (unwrap) { inner = unwrap[2]; }
+            if (!BULLET_RE.test(node.textContent) && !BULLET_RE.test(inner)) {
+                flush(); continue;
+            }
+            inner = inner.replace(BULLET_RE, '');
+            if (!run) { run = { anchor: node, items: [], nodes: [] }; }
+            run.items.push(inner);
+            run.nodes.push(node);
+        }
+        flush();
+    })();
+    </script>

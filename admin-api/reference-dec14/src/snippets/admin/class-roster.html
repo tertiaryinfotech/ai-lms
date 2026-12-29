@@ -1,0 +1,48 @@
+<div id="dash-panel-assignlearner">
+<div class="al-wrap">
+    <div class="al-header">
+        <h1 class="al-title" data-mmd-page-icon="1"><span class="mmd-page-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path><path d="M22 10v6"></path></svg></span>Assign Learners</h1>
+        <a class="al-back-link" href="/adminlogin/dashboard/">Back to Dashboard</a>
+    </div>
+
+    <div class="al-kpis">
+        <div class="al-kpi"><div class="al-kpi-num al-num-up" id="al-kpi-classes">{{COUNT}}</div><div class="al-kpi-lbl" id="al-kpi-classes-lbl">{{BUCKET}}</div></div>
+        <div class="al-kpi"><div class="al-kpi-num al-num-trainees" id="al-kpi-trainees">{{TRAINEES}}</div><div class="al-kpi-lbl">No. of Trainees</div></div>
+        <div class="al-kpi"><div class="al-kpi-num al-num-empty" id="al-kpi-empty">{{EMPTY}}</div><div class="al-kpi-lbl">Classes with No Trainee</div></div>
+    </div>
+
+    <div class="al-tabs">
+        <a class="al-tab {{UPCOMING}}" href="{{UPCOMING_LINK}}">Upcoming</a>
+        <a class="al-tab {{ONGOING}}" href="{{ONGOING_LINK}}">Ongoing</a>
+        <a class="al-tab {{COMPLETED}}" href="{{COMPLETED_LINK}}">Completed</a>
+    </div>
+
+    <form class="al-search-row" method="get"><input type="hidden" name="panel" value="assign_learner"><input type="hidden" name="bucket" value="{{TAB}}">
+        <input type="search" id="al-search" name="q" autocomplete="off" class="al-search-input" placeholder="Search by course title, code or class ID..." style value="{{QUERY}}">
+        <button type="submit" class="al-search-btn">Search</button>
+    </form>
+
+    <div class="al-table-wrap">
+        <table class="al-table">
+            <thead><tr>
+                <th>Start Date</th>
+                <th>Class ID</th>
+                <th>Course Title</th>
+                <th>Course Code</th>
+                <th>Trainees</th>
+                <th class="al-th-action">Action</th>
+            </tr></thead>
+            <tbody id="al-tbody">{{ROWS}}</tbody>
+        </table>
+        
+        <div class="al-pager">
+            <div id="al-pager-info" class="al-pager-info">{{SUMMARY}}</div>
+            <div id="al-pager-ctrls" class="al-pager-ctrls">{{PAGER}}</div>
+        </div>
+    </div>
+</div>
+
+
+
+
+</div>

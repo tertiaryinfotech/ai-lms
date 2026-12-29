@@ -1,0 +1,137 @@
+<style>
+.att-card{background:var(--d3, #1e2132);border:1px solid var(--b1, #334155);border-radius:12px;padding:20px;margin-bottom:16px;}
+.att-title{font-size:22px;font-weight:700;color:var(--t2, #e2e8f0);margin:0 0 4px;}
+.att-sub{font-size:13px;color:var(--t5, #64748b);margin:0 0 18px;}
+.att-label{display:block;font-size:11px;color:var(--t5, #64748b);font-weight:600;margin-bottom:5px;}
+.att-select{width:100%;max-width:560px;background:var(--d1, #0f172a);border:1px solid var(--b1, #334155);border-radius:8px;padding:9px 12px;color:var(--t2, #e2e8f0);font-size:13px;box-sizing:border-box;}
+.att-select:focus{outline:none;border-color:var(--blue2, #3b82f6);}
+.att-pill{display:inline-flex;align-items:center;gap:6px;background:var(--d1, #0f172a);border:1px solid var(--b1, #334155);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--t4, #94a3b8);margin:8px 8px 0 0;}
+.att-pill b{color:var(--t2, #e2e8f0);font-weight:600;}
+.att-tabs{display:inline-flex;border:1px solid var(--b1, #334155);border-radius:999px;padding:2px;margin-bottom:16px;}
+.att-tab{padding:5px 16px;border-radius:999px;font-size:12px;font-weight:600;color:var(--t4, #94a3b8) !important;text-decoration:none;}
+.att-tab.active{background:#2563eb;color:#fff !important;}
+.att-counter{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;}
+.att-c-present{background:rgba(34,197,94,.15);color:var(--green, #22c55e);}
+.att-c-absent{background:rgba(239,68,68,.15);color:var(--red-soft, #f87171);}
+.att-c-total{background:rgba(100,116,139,.15);color:var(--t4, #94a3b8);}
+.att-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid transparent;}
+.att-btn-primary{background:#2563eb;color:#fff;border:none;}
+.att-btn-primary:hover{background:#1d4ed8;}
+.att-btn-primary:disabled{opacity:.5;cursor:default;}
+.att-btn-ghost{background:transparent;border:1px solid var(--b1, #334155);color:var(--t4, #94a3b8);}
+.att-btn-ghost:hover{border-color:var(--blue, #60a5fa);color:var(--t2, #e2e8f0);}
+.att-btn-green{background:rgba(34,197,94,.15);color:var(--green, #22c55e);border:1px solid rgba(34,197,94,.3);}
+.att-btn-danger{background:rgba(239,68,68,.12);color:var(--red-soft, #f87171);border:1px solid rgba(239,68,68,.3);}
+.att-table{width:100%;font-size:13px;border-collapse:collapse;}
+.att-table thead th{background:var(--d1, #0f172a);padding:8px 12px;text-align:left;color:var(--t5, #64748b);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
+.att-table tbody tr{border-top:1px solid var(--b1, #1e293b);}
+.att-table tbody tr.walkin{background:rgba(37,99,235,.06);}
+.att-table tbody td{padding:9px 12px;color:var(--t2, #e2e8f0);vertical-align:middle;}
+.att-badge-walkin{font-size:10px;font-weight:600;color:var(--blue, #60a5fa);background:rgba(59,130,246,.15);border-radius:6px;padding:1px 6px;margin-left:6px;}
+.att-present-lbl{font-size:12px;font-weight:600;}
+.att-reason{width:100%;max-width:260px;background:var(--d1, #0f172a);border:1px solid var(--b1, #334155);border-radius:6px;padding:5px 8px;color:var(--t2, #e2e8f0);font-size:12px;box-sizing:border-box;}
+.att-status{font-size:12px;}
+.att-modal-bd{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px;}
+.att-modal{background:var(--d3, #1e2132);border:1px solid var(--b1, #334155);border-radius:14px;width:100%;max-width:440px;padding:24px;}
+.att-modal h3{font-size:16px;font-weight:700;color:var(--t2, #e2e8f0);margin:0 0 4px;}
+.att-modal p.note{font-size:12px;color:var(--t5, #64748b);margin:0 0 16px;}
+.att-modal label{display:block;font-size:11px;color:var(--t5, #64748b);font-weight:600;margin:10px 0 4px;}
+.att-modal input{width:100%;background:var(--d1, #0f172a);border:1px solid var(--b1, #334155);border-radius:8px;padding:8px 12px;color:var(--t2, #e2e8f0);font-size:13px;box-sizing:border-box;}
+.att-empty{padding:36px 12px;text-align:center;color:var(--t5, #64748b);font-size:13px;}
+.att-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;}
+.att-kpi{background:var(--d1, #0f172a);border:1px solid var(--b1, #1e293b);border-radius:12px;padding:18px 20px;text-align:center;}
+.att-kpi-num{font-size:28px;font-weight:700;line-height:1.1;margin-bottom:4px;}
+.att-kpi-lbl{font-size:12px;color:var(--t5, #64748b);}
+
+/* ── Light theme — flip every .att-* dark token to a slate
+   counterpart. Cards slate-100 / white, inputs white +
+   slate-300 border, body text slate-900, muted labels slate-600.
+   Brand-blue accents (primary buttons, focus, active tab) keep
+   their hue. */
+:root[data-theme="light"] .att-card{background:var(--d4);border-color:var(--b1);}
+:root[data-theme="light"] .att-title{color:var(--t1);}
+:root[data-theme="light"] .att-sub{color:var(--t4);}
+:root[data-theme="light"] .att-label{color:var(--t3);}
+:root[data-theme="light"] .att-select,
+:root[data-theme="light"] .att-reason,
+:root[data-theme="light"] .att-modal input{background:#ffffff;border-color:var(--b1);color:var(--t1);}
+:root[data-theme="light"] .att-select:focus,
+:root[data-theme="light"] .att-reason:focus,
+:root[data-theme="light"] .att-modal input:focus{border-color:var(--blue);}
+:root[data-theme="light"] .att-pill{background:#ffffff;border-color:var(--b1);color:var(--t3);}
+:root[data-theme="light"] .att-pill b{color:var(--t1);}
+:root[data-theme="light"] .att-tabs{border-color:var(--b1);}
+/* The tabs are <a> elements, and dark-theme.css §190 has a blanket
+   `a { color: var(--blue) !important }` that beats every non-!important
+   override here — both tabs ended up brand-blue text, invisible
+   against the active blue pill and link-coloured against the bare
+   background. !important needed to win the cascade. */
+:root[data-theme="light"] .att-tab{color:var(--t3) !important;}
+:root[data-theme="light"] .att-tab.active{background:var(--blue) !important;color:var(--t1) !important;}
+:root[data-theme="light"] .att-c-total{background:rgba(100,116,139,.15);color:var(--t3);}
+:root[data-theme="light"] .att-btn-ghost{border-color:var(--b1);color:var(--t3);}
+:root[data-theme="light"] .att-btn-ghost:hover{border-color:var(--blue);color:var(--t1);background:var(--d5);}
+:root[data-theme="light"] .att-table thead th{background:var(--d5);color:var(--t3);}
+:root[data-theme="light"] .att-table tbody tr{border-top-color:var(--b1);}
+:root[data-theme="light"] .att-table tbody tr.walkin{background:rgba(37,99,235,.06);}
+:root[data-theme="light"] .att-table tbody td{color:var(--t1);}
+:root[data-theme="light"] .att-status{color:var(--t4);}
+:root[data-theme="light"] .att-modal-bd{background:rgba(15,23,42,.45);}
+:root[data-theme="light"] .att-modal{background:#ffffff;border-color:var(--b1);}
+:root[data-theme="light"] .att-modal h3{color:var(--t1);}
+:root[data-theme="light"] .att-modal p.note{color:var(--t4);}
+:root[data-theme="light"] .att-modal label{color:var(--t3);}
+:root[data-theme="light"] .att-empty{color:var(--t4);}
+:root[data-theme="light"] .att-kpi{background:#ffffff;border-color:var(--b1);}
+:root[data-theme="light"] .att-kpi-lbl{color:var(--t4);}
+/* Take Attendance QR zoom: plain magnifier in the modal's top-right corner, same look as the
+   class page's Course Feedback zoom (.lcd-fb-zoom-btn); theme colours from the tokens. */
+.att-modal.att-qr-card{position:relative;}
+/* QR header: course title + code, the Course Run ID large, then the session. */
+.admin-main.att-qr-fs .lsx-qr,.admin-main.att-qr-fs .lsx-qr > *{text-align:center !important;}
+.admin-main.att-qr-fs .att-fs-title{align-self:stretch;margin:0 56px 2px;font-size:clamp(18px,2.6vw,30px);font-weight:700;line-height:1.25;color:#fff;}
+.admin-main.att-qr-fs .att-fs-code{margin:0 0 6px;font-size:clamp(14px,1.6vw,20px);color:#cbd5e1;}
+.admin-main.att-qr-fs .att-qr-run{margin:12px 0 4px;padding:4px 22px;border-color:#86efac !important;background:rgba(134,239,172,.10) !important;}
+.admin-main.att-qr-fs .att-qr-run-lbl{font-size:clamp(12px,1.3vw,16px);color:#cbd5e1;}
+.admin-main.att-qr-fs .att-qr-run-id{font-size:clamp(24px,3vw,40px);color:#fff;}
+.admin-main.att-qr-fs .lsx-qr h2.lsx-qr-name{margin:0 0 10px !important;}
+.admin-main.att-qr-fs .lsx-qr-img img{width:min(52vh,82vw);height:min(52vh,82vw);}
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .att-fs-title,
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .att-qr-run-id{color:var(--t1);}
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .att-fs-code,
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .att-qr-run-lbl{color:var(--t3);}
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .att-qr-run{border-color:var(--blue) !important;background:#ffffff !important;}
+/* Full-screen QR (shared .lsx-layer, dark by default) turns light in the light theme. */
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs{background:rgba(241,245,252,.97);}
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .lsx-qr h2.lsx-qr-name{color:var(--blue) !important;}
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .lsx-qr p{color:var(--t2) !important;}
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .lsx-qr p.lsx-qr-link{color:var(--t4) !important;}
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .lsx-qr-img{border:1px solid var(--b1);box-shadow:0 8px 30px rgba(15,29,71,.12);}
+:root[data-theme="light"] body .admin-main.lsx-layer.att-qr-fs .lsx-close{background:#ffffff !important;border-color:var(--b2, #cbd5e1) !important;color:var(--t2) !important;}
+/* Finger signatures (TC LMS apps): ink on a white tile so it reads in both themes */
+#att-trainer-sig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--t4, #94a3b8);margin:-4px 0 14px;}
+
+#att-sess-tabs .att-session{padding:6px 14px!important;border-radius:999px!important;font-size:12px!important;font-weight:600!important}
+#att-sess-tabs .att-session[data-active="1"]{background:var(--blue2,#2563eb)!important;color:#fff!important}
+</a></style>
+<div class="rm-wrap">
+    <h1 class="att-title" data-mmd-page-icon="1"><span class="mmd-page-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>E-Attendance</h1>
+    <p class="att-sub">Pick a session (each day has AM and PM), mark each learner present or absent, then save.</p>
+
+    
+        
+
+        
+    
+    
+    
+    <div class="att-card">
+                {{FOCUSED}}
+                <label class="att-label" for="att-class" style="{{PICKER_STYLE}}">Class</label>
+        <select id="att-class" class="att-select" style="{{PICKER_STYLE}}"><option value="">— Select a class —</option>{{CLASSES}}</select>
+                <div id="att-pills">{{PILLS}}</div>
+    </div>
+
+    
+    {{ROSTER}}
+</div>

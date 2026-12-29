@@ -1,0 +1,30 @@
+<div class="rm-modal-overlay active" id="rm-modal">
+    <form class="rm-modal" role="dialog" aria-modal="true" aria-labelledby="rm-modal-title" method="post" action="/adminlogin/rolemanagement/save/">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <h3 style="margin:0" id="rm-modal-title">Edit Trainer</h3>
+            <a href="{{BACK}}" aria-label="Close" style="color:var(--t4);font-size:22px;">×</a>
+        </div>
+        <input type="hidden" id="rm-edit-uid" name="user_id" value="{{ID}}"><input type="hidden" name="view" value="trainer">
+        <label>Full Name</label>
+        <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <input type="text" id="rm-edit-firstname" name="firstname" aria-label="First name" required maxlength="32" placeholder="First name" style="margin-bottom:0" value="{{FIRSTNAME}}">
+            <input type="text" id="rm-edit-lastname" name="lastname" aria-label="Last name" required maxlength="32" placeholder="Last name" style="margin-bottom:0" value="{{LASTNAME}}">
+        </div>
+        <label>Email</label>
+        <input type="email" id="rm-edit-email" name="email" aria-label="Email" required maxlength="128" placeholder="user@example.com" value="{{EMAIL}}">
+        <label id="rm-pwd-label">New Password <span style="color:var(--t5, #64748b);font-weight:400;font-size:12px;">(leave blank to keep current)</span></label>
+        <div class="rm-pwd-wrap">
+            <input type="password" id="rm-edit-password" name="password" aria-label="New password" minlength="7" placeholder="Minimum 7 characters" autocomplete="new-password">
+            <button type="button" class="rm-eye" aria-label="Show password">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+        </div>
+        <label>Roles</label>
+        <div class="rm-role-toggles" id="rm-edit-roles">{{ROLES}}</div>
+        <label>Account Status</label>
+        <select id="rm-edit-status" name="is_active" aria-label="Account Status"><option value="1" {{ACTIVE}}>Active</option><option value="0" {{DISABLED}}>Disabled</option></select>
+        <div class="rm-modal-actions">
+            <a class="rm-btn-ghost" href="/adminlogin/rolemanagement/index/?role=trainer">Cancel</a>
+            <button class="rm-modal-save" type="submit">Save Changes</button>
+        </div>
+    </form></div>

@@ -1,0 +1,37 @@
+<div id="ti-card" style="background:var(--d3, #1e2132);border:1px solid var(--b1, #334155);border-radius:12px;padding:18px 20px;margin-bottom:20px;" inert>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:260px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path></svg>
+                    <span style="font-size:14px;font-weight:600;color:var(--t2, #e2e8f0);">Sync Trainers from LMS</span>
+                </div>
+                <p style="font-size:12px;color:var(--t5, #64748b);margin:4px 0 0;">Pulls trainer accounts + roles from AI-LMS-TMS. New emails create accounts (with their LMS roles); existing emails gain the Trainer role. Going forward, assign trainers using these accounts.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                <span style="font-size:11px;color:var(--t4, #94a3b8);">Daily auto-pull</span>
+                <span id="ti-spinner" style="font-family:monospace;font-size:16px;line-height:1;color:var(--blue, #60a5fa);width:12px;display:inline-block;text-align:center;"></span>
+                <label class="dcf-toggle-sw" title="Auto-pull {{AUTO_STATE}}" style="flex-shrink:0;">
+                    <input type="checkbox" id="ti-cb" {{CHECKED}} aria-label="Daily auto-pull">
+                    <span class="dcf-toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:14px;padding-top:14px;border-top:1px solid var(--b1, #1e293b);">
+            <div style="flex:2;min-width:240px;">
+                <label style="display:block;font-size:11px;color:var(--t5, #64748b);margin-bottom:4px;" for="ti-url">LMS Base URL</label>
+                <input type="text" id="ti-url" value="{{URL}}" placeholder="http://127.0.0.1:8096" style="width:100%;background:var(--d1, #0f172a);border:1px solid var(--b1, #334155);border-radius:8px;padding:8px 12px;color:var(--t2, #e2e8f0);font-size:13px;box-sizing:border-box;">
+            </div>
+            <div style="flex:1;min-width:180px;">
+                <label style="display:block;font-size:11px;color:var(--t5, #64748b);margin-bottom:4px;" for="ti-key">API Key {{KEY_STATE}}</label>
+                <input type="password" id="ti-key" value placeholder="{{KEY_PLACEHOLDER}}" style="width:100%;background:var(--d1, #0f172a);border:1px solid var(--b1, #334155);border-radius:8px;padding:8px 12px;color:var(--t2, #e2e8f0);font-size:13px;box-sizing:border-box;">
+            </div>
+            <button type="button" class="rm-btn-ghost" style="padding:8px 14px;background:transparent;border:1px solid var(--b1, #334155);color:var(--t4, #94a3b8);border-radius:8px;font-size:13px;cursor:pointer;" id="ti-save-btn">Save</button>
+            <button type="button" id="ti-pull-btn" style="padding:8px 16px;background:#2563eb !important;color:#fff !important;border:1px solid #2563eb !important;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Pull from LMS now</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+            <span id="ti-status" style="font-size:12px;color:var(--t5, #64748b);" role="status"></span>{{LAST}}
+                        
+                    </div>
+    </div>

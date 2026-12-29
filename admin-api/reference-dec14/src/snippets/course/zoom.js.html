@@ -1,0 +1,80 @@
+<script type="text/javascript">
+//<![CDATA[
+
+    jQuery(function($) {
+
+        var $cz = $('.cloud-zoom');
+        var czInstance = $('.cloud-zoom').data('zoom');
+
+        //On image change
+        $(document).on('product-media-manager-image-updated', function(e, data) {
+
+            var img = data.img;
+
+            czInstance.destroy();
+
+            //Add new image's URL to the CloudZoom element's href attribute
+            $cz.attr('href', img.attr('src'));
+
+            //Remove mousetrap
+            var $mt = $('.mousetrap');
+            $mt.unbind();
+            $mt.remove();
+            $mt = null;
+
+            //Reinitialize CloudZoom
+            $cz.CloudZoom();
+
+        }); //end: on event
+
+        //On resize
+        var t;
+        $(window).resize(function() {
+            clearTimeout(t); 
+            t = setTimeout(function() {
+
+                czInstance.destroy();
+
+                //Remove mousetrap and other elements
+                var $mt = $('.mousetrap');
+                $mt.unbind();
+                $mt.remove();
+                $mt = null;
+                $('.cloud-zoom-lens').remove();
+                $('#cloud-zoom-big').remove();
+
+                //Reinitialize CloudZoom
+                $cz.CloudZoom();
+
+            }, 200);
+        });
+
+            var owl = $('#itemslider-zoom');
+        owl.owlCarousel({
+
+            mouseDrag: false,
+
+                    lazyLoad: true,
+        
+                    itemsCustom: [ [0, 1] ],
+            responsiveRefreshRate: 50,
+        
+                    slideSpeed: 200,
+        
+        
+                    autoPlay: 5000,
+        
+            stopOnHover: true,
+
+                    rewindNav: true,
+            rewindSpeed: 600,
+        
+            pagination: false,
+            navigation: true,
+            navigationText: false
+
+        }); //end: owl
+    
+    });
+//]]>
+</script>

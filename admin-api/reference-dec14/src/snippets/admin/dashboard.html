@@ -1,0 +1,77 @@
+<!-- Admin Dashboard panel (dashboard/index.phtml, admin panel) as rendered; KPIs and latest rows filled per request. -->
+<div id="dash-panel-admin">
+<div class="dash-wrap">
+        <h1 class="dash-title" data-mmd-page-icon="1"><span class="mmd-page-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg></span>Admin Dashboard</h1>
+
+    <div class="dash-kpi-grid" data-assigned-local="581">
+                <div class="dash-kpi-card"><div class="dash-kpi-num">{{KPI_ONGOING}}</div><div class="dash-kpi-lbl">Ongoing Classes</div></div>
+        <div class="dash-kpi-card"><div class="dash-kpi-num">{{KPI_UPCOMING}}</div><div class="dash-kpi-lbl">Upcoming Classes</div></div>
+        <div class="dash-kpi-card"><div class="dash-kpi-num">{{KPI_COMPLETED}}</div><div class="dash-kpi-lbl">Completed Classes</div></div>
+        <div class="dash-kpi-card"><div class="dash-kpi-num">{{KPI_ASSIGNED}}</div><div class="dash-kpi-lbl">Assigned Trainers for Upcoming</div></div>
+        <div class="dash-kpi-card"><div class="dash-kpi-num">{{KPI_MISSING}}</div><div class="dash-kpi-lbl">Missing Trainers for Upcoming</div></div>
+            </div>
+
+    
+            
+        <div class="dash-summary-full">
+        <div class="dash-summary-head">Confirmed Classes
+            <span class="dash-summary-sub">{{CONFIRMED_TOTAL}} from today</span>
+            <a href="/adminlogin/classes/index/bucket/upcoming/" class="dash-summary-sub" style="margin-left:auto;color:var(--blue,#60a5fa);text-decoration:none;">All upcoming classes →</a>
+        </div>
+        <div class="dash-summary-body">
+            <table class="dash-summary-table">
+                <thead><tr>
+                    <th>Class ID</th><th>Course Title</th><th>Course Code</th><th>Class Type</th>
+                    <th>Start Date</th><th>End Date</th><th>Time</th><th>Trainer</th>
+                    <th style="text-align:right;">Learners</th><th>Class Status</th>
+                </tr></thead>
+                <tbody>{{CONFIRMED_ROWS}}</tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="dash-summary-full">
+        <div class="dash-summary-head">Latest 20 Registrations</div>
+        <div class="dash-summary-body">
+            <table class="dash-summary-table dash-summary-table--compact">
+                <thead><tr>
+                    <th>Reg #</th><th>Reg Date</th><th>Learner</th><th>Email</th><th>Tel</th>
+                    <th>Course</th><th>Course Date</th><th>Branch</th>
+                    <th style="text-align:right;">Fee</th><th style="text-align:right;">Tax</th><th style="text-align:right;">Total</th>
+                    <th>Payment</th><th>Status</th>
+                </tr></thead>
+                <tbody>{{LATEST_ROWS}}</tbody>
+            </table>
+        </div>
+    </div>
+
+        </div>
+</div>
+
+<div id="dashDetailModal" class="dash-detail-modal" style="display:none;" onclick="if(event.target===this)dashCloseDetails()">
+    <div class="dash-detail-card">
+        <div class="dash-detail-head">
+            <div>
+                <div class="dash-detail-title" id="ddmTitle">—</div>
+                <div class="dash-detail-sub" id="ddmSub">—</div>
+            </div>
+            <button type="button" class="dash-detail-close" onclick="dashCloseDetails()" aria-label="Close">×</button>
+        </div>
+        <div class="dash-detail-body">
+            <div class="dash-detail-grid" id="ddmInfo"></div>
+            <div class="dash-detail-section-head">
+                <h4 class="dash-detail-h4">Trainers <span id="ddmTrainerCount" class="dash-detail-count">(0)</span></h4>
+                <a href="#" id="ddmAddTrainer" title="Add Trainer" class="dash-detail-iconbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg><span>Add</span></a>
+            </div>
+            <div class="dash-detail-table-wrap"><table class="dash-detail-table" id="ddmTrainers"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th style="width:50px;text-align:center;">&nbsp;</th></tr></thead><tbody></tbody></table></div>
+            <div class="dash-detail-section-head" style="margin-top:18px;">
+                <h4 class="dash-detail-h4">Learners <span id="ddmLearnerCount" class="dash-detail-count">(0)</span></h4>
+                <a href="#" id="ddmAddLearner" title="Add Learner" class="dash-detail-iconbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg><span>Add</span></a>
+            </div>
+            <div class="dash-detail-table-wrap"><table class="dash-detail-table" id="ddmLearners"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Order #</th><th>Registered</th><th style="width:50px;text-align:center;">&nbsp;</th></tr></thead><tbody></tbody></table></div>
+        </div>
+    </div>
+</div>
+
+
+
