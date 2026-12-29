@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "./api";
-import type { Me, Nav, NavItem } from "./api";
+import type { Me, Nav, NavItem, NavSection, ToolGroupDto } from "./api";
+import { toolsApi } from "./api";
 import { LoginPage } from "./LoginPage";
 import { UsersPage } from "./UsersPage";
 import { ClassesPage } from "./ClassesPage";
@@ -32,6 +33,7 @@ import { CronJobsPage } from "./CronJobsPage";
 import { BulkCoversPage } from "./BulkCoversPage";
 import { AuditIssuesPage } from "./AuditIssuesPage";
 import { ToolsPage } from "./ToolsPage";
+import { NavIcon } from "./NavIcon";
 import { getThemePref, setThemePref } from "./theme";
 import type { ThemePref } from "./theme";
 
@@ -182,59 +184,195 @@ const screens: Record<string, (ctx: { actorId: number; isTrainingProvider: boole
   "learner-calendar": () => <CalendarPage title="Learner Calendar" />,
 };
 
+const NEXT_THEME: Record<ThemePref, ThemePref> = { system: "light", light: "dark", dark: "system" };
+const THEME_GLYPH: Record<ThemePref, string> = { system: "◐", light: "☀", dark: "☾" };
+// Simple line icons (24×24 grid) for the Switch role panel.
+const ROLE_ICON: Record<string, string> = {
+  learner: "M22 10L12 5 2 10l10 5 10-5z M6 12v5c3 2 9 2 12 0v-5",
+  trainer: "M3 4h18v12H3z M12 16v4 M8 20h8",
+  admin: "M4 21v-6 M4 11V3 M12 21v-10 M12 7V3 M20 21v-4 M20 13V3 M2 15h4 M10 7h4 M18 17h4",
+  training_provider: "M4 2h16v20H4z M9 6h2 M13 6h2 M9 10h2 M13 10h2 M9 14h2 M13 14h2 M10 22v-4h4v4",
+  developer: "M16 18l6-6-6-6 M8 6l-6 6 6 6",
+  marketing: "M3 11v2h4l9 5V6L7 11H3z M19 9a3 3 0 010 6",
+};
+
+const TOOL_GROUP_IDS = new Set([
+  "agentic-ai", "blockchain", "cyber-security", "data-analytics", "doe", "ed-tools", "finance-tools", "genai", "hr-tools",
+  "ml-tools", "networking", "project-mgt", "quantum", "six-sigma", "spc", "statistical", "sustainability", "virtual-tools",
+]);
+
+/** A tool group in the sidebar. Its tools open underneath, each in a new tab, as in ai-mms; the header still opens the group's page. */
+function ToolGroupItem({ item, active, onSelect }: { item: NavItem; active: boolean; onSelect: (item: NavItem) => void }) {
+  const [open, setOpen] = useState(false);
+  const [tools, setTools] = useState<ToolGroupDto["tools"] | null>(null);
+  const [error, setError] = useState("");
+
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && tools === null && !error) {
+      toolsApi.group(item.id)
+        .then((group) => setTools(group.tools))
+        .catch((err) => setError(err instanceof Error ? err.message : "The tools could not be loaded."));
+    }
+  };
+
+  return (
+    <>
+      <button className={"nav-item" + (active ? " active" : "")} aria-expanded={open} onClick={() => { onSelect(item); toggle(); }}>
+        <NavIcon id={item.id} />
+        <span className="label">{item.label}</span>
+        <svg className="nav-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+      {open && (
+        <div className="nav-sub">
+          {error && <span className="nav-sub-note">{error}</span>}
+          {!error && tools === null && <span className="nav-sub-note">Loading…</span>}
+          {tools?.map((tool) => (
+            <a key={tool.url} className="nav-sub-item" href={tool.url} target="_blank" rel="noopener noreferrer">{tool.label}</a>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** One sidebar group. Groups after the first fold open and shut, as in ai-mms; the first group ("Menu") stays open. */
+function SidebarSection({ section, folds, selectedId, onSelect }: {
+  section: NavSection;
+  folds: boolean;
+  selectedId: string | null;
+  onSelect: (item: NavItem) => void;
+}) {
+  const [open, setOpen] = useState(true);
+  const body = (
+    <>
+      {section.items.map((item) =>
+        TOOL_GROUP_IDS.has(item.id) ? (
+          <ToolGroupItem key={`${item.id}-${item.label}`} item={item} active={selectedId === item.id} onSelect={onSelect} />
+        ) : (
+          <button
+            key={`${item.id}-${item.label}`}
+            className={"nav-item" + (selectedId === item.id ? " active" : "")}
+            onClick={() => onSelect(item)}
+          >
+            <NavIcon id={item.id} />
+            <span className="label">{item.label}</span>
+          </button>
+        ),
+      )}
+    </>
+  );
+  if (!folds) {
+    return (
+      <div>
+        <div className="nav-section">{section.label}</div>
+        {body}
+      </div>
+    );
+  }
+  return (
+    <div>
+      <button className="nav-section nav-fold" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span>{section.label}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+      {open && body}
+    </div>
+  );
+}
+
 function Shell({ me, nav, onRoleChanged, onSignOut }: { me: Me; nav: Nav; onRoleChanged: () => void; onSignOut: () => void }) {
   const [selected, setSelected] = useState<NavItem | null>(null);
   const [pref, setPref] = useState<ThemePref>(getThemePref());
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [roleOpen, setRoleOpen] = useState(false);
   const activeLabel = me.roles.find((r) => r.code === nav.role)?.label ?? nav.role;
-  const otherRoles = me.roles.filter((r) => r.code !== nav.role);
+  const initials = (me.user?.name ?? "?").split(" ").filter(Boolean).slice(0, 2).map((s) => s[0]).join("").toUpperCase();
 
   return (
     <>
       <header className="topbar">
         <div className="brand">Advance Safe Consultants <span>Management System</span></div>
         <div className="topbar-right">
-          <div className="theme-switch" role="group" aria-label="Theme">
-            {(["system", "light", "dark"] as const).map((t) => (
-              <button key={t} aria-pressed={pref === t} onClick={() => { setThemePref(t); setPref(t); }}>
-                {t[0].toUpperCase() + t.slice(1)}
-              </button>
-            ))}
+          <button
+            className="icon-btn"
+            aria-label={`Theme: ${pref}. Change theme`}
+            title={`Theme: ${pref}`}
+            onClick={() => { const next = NEXT_THEME[pref]; setThemePref(next); setPref(next); }}
+          >
+            {THEME_GLYPH[pref]}
+          </button>
+          <div className="role-switch">
+            <button className="view-as" aria-haspopup="menu" aria-expanded={roleOpen} onClick={() => { setRoleOpen((open) => !open); setMenuOpen(false); }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="currentColor" strokeWidth="2" />
+                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="2" />
+              </svg>
+              <span className="view-as-label">View As:</span>
+              <span className="view-as-value">{activeLabel}</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            {roleOpen && (
+              <>
+                <div className="role-backdrop" onClick={() => setRoleOpen(false)} />
+                <div className="role-menu" role="menu" aria-label="Switch role">
+                  <div className="role-menu-title">Switch role</div>
+                  {me.roles.map((r) => (
+                    <button
+                      key={r.code}
+                      role="menuitemradio"
+                      aria-checked={r.code === nav.role}
+                      className={"role-item" + (r.code === nav.role ? " current" : "")}
+                      onClick={async () => {
+                        setRoleOpen(false);
+                        if (r.code !== nav.role) {
+                          await api.chooseRole(r.code);
+                          onRoleChanged();
+                        }
+                      }}
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={ROLE_ICON[r.code] ?? ROLE_ICON.learner} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span>{r.label}</span>
+                      {r.code === nav.role && <span className="role-check" aria-hidden="true">✓</span>}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
-          <span className="role-pill">{activeLabel}</span>
-          {otherRoles.length > 0 && (
-            <select
-              className="input"
-              style={{ height: 28, padding: "2px 8px", fontSize: 12 }}
-              aria-label="Switch role"
-              value=""
-              onChange={async (e) => {
-                await api.chooseRole(e.target.value);
-                onRoleChanged();
-              }}
-            >
-              <option value="" disabled>Switch role…</option>
-              {otherRoles.map((r) => <option key={r.code} value={r.code}>{r.label}</option>)}
-            </select>
-          )}
-          <button className="btn" style={{ height: 28, fontSize: 12 }} onClick={onSignOut}>Sign out</button>
+          <div className="avatar-wrap">
+            <button className="avatar" aria-label="Account menu" aria-expanded={menuOpen} onClick={() => { setMenuOpen((open) => !open); setRoleOpen(false); }}>
+              {initials}
+            </button>
+            {menuOpen && (
+              <div className="avatar-menu" role="menu">
+                <div className="avatar-who">
+                  <strong>{me.user?.name ?? "Signed in"}</strong>
+                  {me.user?.email && <span>{me.user.email}</span>}
+                </div>
+                <button className="avatar-item" role="menuitem" onClick={onSignOut}>Sign out</button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
       <nav className="sidebar" aria-label="Admin menu">
-        {nav.sections.map((section) => (
-          <div key={section.label}>
-            <div className="nav-section">{section.label}</div>
-            {section.items.map((item) => (
-              <button
-                key={`${item.id}-${item.label}`}
-                className={"nav-item" + (selected?.id === item.id ? " active" : "")}
-                onClick={() => setSelected(item)}
-              >
-                <span className="dot" aria-hidden="true" />
-                <span className="label">{item.label}</span>
-              </button>
-            ))}
-          </div>
+        {nav.sections.map((section, index) => (
+          <SidebarSection
+            key={section.label}
+            section={section}
+            folds={index > 0}
+            selectedId={selected?.id ?? null}
+            onSelect={setSelected}
+          />
         ))}
       </nav>
 

@@ -12,6 +12,7 @@ import { verifyPassword } from "./passwords.js";
 import { ROLE_LABELS, isRoleCode, sortRoles, type RoleCode } from "./roles.js";
 import { allowAttempt, clearFailures, isLocked, recordFailure } from "./throttle.js";
 import { createSession, updateSession, type Session } from "./sessions.js";
+import { adminState } from "./adminState.js";
 import { sendStaffCode } from "./mail.js";
 
 export const WRONG_PASSWORD = "Username or password is not correct.";
@@ -52,7 +53,7 @@ async function openSession(staff: StaffRow): Promise<LoginOutcome> {
     activeRole: roles.length === 1 ? roles[0] : null,
     forcePasswordChange: Boolean(staff.mmd_force_password_change),
   };
-  return { ok: true, cookie: createSession(session) };
+  return { ok: true, cookie: await createSession(session) };
 }
 
 export async function signInWithPassword(emailInput: unknown, password: unknown): Promise<LoginOutcome> {
@@ -60,21 +61,19 @@ export async function signInWithPassword(emailInput: unknown, password: unknown)
   if (!looksLikeEmail(email) || typeof password !== "string" || password === "") {
     return { ok: false, message: WRONG_PASSWORD };
   }
-  if (isLocked(`pw:${email}`, LOCK_MAX, LOCK_SECONDS)) return { ok: false, message: LOCKED };
+  if (await isLocked(`pw:${email}`, LOCK_MAX, LOCK_SECONDS)) return { ok: false, message: LOCKED };
 
   const staff = await findStaff(email);
   const valid = staff ? await verifyPassword(password, staff.password) : await verifyPassword(password, null);
   if (!staff || !valid) {
-    recordFailure(`pw:${email}`, LOCK_SECONDS);
+    await recordFailure(`pw:${email}`, LOCK_SECONDS);
     return { ok: false, message: WRONG_PASSWORD };
   }
-  clearFailures(`pw:${email}`);
+  await clearFailures(`pw:${email}`);
   return openSession(staff);
 }
 
-// One-time codes, kept in memory: email -> hashed code, owner and tries.
-type Challenge = { userId: number; digest: string; tries: number; expires: number };
-const challenges = new Map<string, Challenge>();
+// One-time codes: email -> hashed code, owner and tries. Stored by adminState.ts.
 const codeDigest = (code: string) => createHash("sha256").update(code).digest("hex");
 
 /** Always answers the same way, so the reply does not reveal whether the email has an account. */
@@ -82,13 +81,13 @@ export async function sendSignInCode(emailInput: unknown): Promise<{ ok: boolean
   const email = normaliseEmail(emailInput);
   const generic = "If an account exists with this email, a code has been sent.";
   if (!looksLikeEmail(email)) return { ok: false, message: "Please enter a valid email address." };
-  if (!allowAttempt(`otp:${email}`, 3, LOCK_SECONDS)) {
+  if (!(await allowAttempt(`otp:${email}`, 3, LOCK_SECONDS))) {
     return { ok: false, message: "Too many attempts. Please try again later." };
   }
   const staff = await findStaff(email);
   if (staff?.is_active && (await rolesOf(staff.user_id)).length > 0) {
     const code = randomInt(1_000_000).toString().padStart(6, "0");
-    challenges.set(email, { userId: staff.user_id, digest: codeDigest(code), tries: 0, expires: Date.now() + CODE_SECONDS * 1000 });
+    await adminState().challengePut(email, { userId: staff.user_id, digest: codeDigest(code), tries: 0, expires: Date.now() + CODE_SECONDS * 1000 });
     await sendStaffCode(email, staff.firstname ?? "", code);
   }
   return { ok: true, message: generic };
@@ -98,17 +97,17 @@ export async function signInWithCode(emailInput: unknown, codeInput: unknown): P
   const email = normaliseEmail(emailInput);
   const code = typeof codeInput === "string" ? codeInput.replace(/\D/g, "") : "";
   const bad = { ok: false as const, message: "Invalid code. Please try again." };
-  const challenge = challenges.get(email);
+  const challenge = await adminState().challengeGet(email);
   if (!challenge || challenge.expires < Date.now() || code.length !== 6) return bad;
-  challenge.tries += 1;
-  if (challenge.tries > CODE_MAX_TRIES) {
-    challenges.delete(email);
+  const tries = await adminState().challengeTry(email);
+  if (tries > CODE_MAX_TRIES) {
+    await adminState().challengeDelete(email);
     return bad;
   }
   const a = Buffer.from(challenge.digest);
   const b = Buffer.from(codeDigest(code));
   if (a.length !== b.length || !timingSafeEqual(a, b)) return bad;
-  challenges.delete(email);
+  await adminState().challengeDelete(email);
   const staff = await store.staffById(challenge.userId);
   return staff ? openSession(staff) : bad;
 }
@@ -133,6 +132,6 @@ export async function chooseRole(session: Session, cookieHeader: string | undefi
   if (!isRoleCode(role)) return false;
   const roles = await rolesOf(session.userId);
   if (!roles.includes(role)) return false;
-  updateSession(cookieHeader, { activeRole: role });
+  await updateSession(cookieHeader, { activeRole: role });
   return true;
 }

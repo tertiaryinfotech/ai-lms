@@ -108,7 +108,7 @@ export async function registerTrainer(input: TrainerSignupInput, store: SignupSt
   const email = String(input.email ?? "").trim().toLowerCase();
   const classCode = String(input.classCode ?? "").trim().toUpperCase();
 
-  if (!allowAttempt(`trainer-signup:${input.ip ?? "local"}`, MAX_ATTEMPTS, ATTEMPT_WINDOW)) {
+  if (!(await allowAttempt(`trainer-signup:${input.ip ?? "local"}`, MAX_ATTEMPTS, ATTEMPT_WINDOW))) {
     throw new UserError(429, "Too many attempts. Please try again in a few minutes.");
   }
   if (name.length < 2 || name.length > 80) throw new UserError(422, "Please enter your name.");

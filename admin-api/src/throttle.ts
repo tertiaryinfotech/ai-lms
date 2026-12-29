@@ -1,36 +1,16 @@
-// Sliding-window limits. Counts live in memory (local development). The PHP admin locks a login identifier after
-// 10 failed password attempts within 15 minutes (MMD_EmailLogin_Model_User); the same numbers are used here.
+// Sliding-window limits. Counts are stored by adminState.ts (in memory locally, shared PostgreSQL tables on the
+// hosted API). The PHP admin locks a login identifier after 10 failed password attempts within 15 minutes
+// (MMD_EmailLogin_Model_User); the same numbers are used here.
 
-type Window = { count: number; first: number };
-const windows = new Map<string, Window>();
-const now = () => Date.now();
+import { adminState } from "./adminState.js";
 
 /** Count one attempt. Returns false once `max` attempts have been used inside `seconds`. */
-export function allowAttempt(key: string, max: number, seconds: number): boolean {
-  const current = windows.get(key);
-  if (!current || now() - current.first > seconds * 1000) {
-    windows.set(key, { count: 1, first: now() });
-    return true;
-  }
-  current.count += 1;
-  return current.count <= max;
-}
+export const allowAttempt = (key: string, max: number, seconds: number): Promise<boolean> =>
+  adminState().attempt(key, max, seconds);
 
-export function isLocked(key: string, max: number, seconds: number): boolean {
-  const current = windows.get(key);
-  if (!current || now() - current.first > seconds * 1000) return false;
-  return current.count >= max;
-}
+export const isLocked = (key: string, max: number, seconds: number): Promise<boolean> =>
+  adminState().locked(key, max, seconds);
 
-export function recordFailure(key: string, seconds: number): void {
-  const current = windows.get(key);
-  if (!current || now() - current.first > seconds * 1000) {
-    windows.set(key, { count: 1, first: now() });
-  } else {
-    current.count += 1;
-  }
-}
+export const recordFailure = (key: string, seconds: number): Promise<void> => adminState().fail(key, seconds);
 
-export function clearFailures(key: string): void {
-  windows.delete(key);
-}
+export const clearFailures = (key: string): Promise<void> => adminState().clear(key);

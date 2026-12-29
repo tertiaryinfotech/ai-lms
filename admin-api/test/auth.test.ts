@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
 import { app } from "../src/server.js";
-import { closeDb, query, runQuery } from "./support/dialect.js";
+import { PG, closeDb, query, runQuery } from "./support/dialect.js";
 
 const passwords = new Map<string, string>();
 for (const line of readFileSync(process.env.TEST_STAFF_FILE ?? "", "utf8").split("\n")) {
@@ -23,6 +23,8 @@ let server: Server;
 let base = "";
 
 before(async () => {
+  // PostgreSQL keeps attempt counts between runs (shared store), so clear the test accounts' counts first.
+  if (PG) await query("DELETE FROM admin_attempt WHERE attempt_key LIKE ?", ["%@local.test"]);
   server = app.listen(0, "127.0.0.1");
   await new Promise((r) => server.once("listening", r));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;

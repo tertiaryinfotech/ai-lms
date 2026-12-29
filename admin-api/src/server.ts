@@ -40,8 +40,13 @@ app.use(express.json({ limit: "64kb" }));
 const setCookie = (res: Response, header: string) => res.append("Set-Cookie", header);
 
 /** Staff session required. Refuses a forced password change and a role not yet chosen. */
-function requireStaff(req: Request, res: Response, next: NextFunction) {
-  const session = getSession(req.headers.cookie);
+async function requireStaff(req: Request, res: Response, next: NextFunction) {
+  let session: Session | null;
+  try {
+    session = await getSession(req.headers.cookie);
+  } catch (err) {
+    return void next(err);
+  }
   if (!session) return void res.status(401).json({ error: "Please sign in." });
   if (session.forcePasswordChange) return void res.status(403).json({ error: "Please change your password first." });
   if (session.activeRole === null) return void res.status(409).json({ error: "Choose a role first." });
@@ -73,13 +78,13 @@ app.post("/api/auth/code/verify", async (req, res) => {
 });
 
 app.get("/api/auth/me", async (req, res) => {
-  const session = getSession(req.headers.cookie);
+  const session = await getSession(req.headers.cookie);
   if (!session) return void res.status(401).json({ error: "Please sign in." });
   res.json(await describeSession(session));
 });
 
 app.post("/api/auth/role", async (req, res) => {
-  const session = getSession(req.headers.cookie);
+  const session = await getSession(req.headers.cookie);
   if (!session) return void res.status(401).json({ error: "Please sign in." });
   if (!isRoleCode(req.body?.role) || !(await chooseRole(session, req.headers.cookie, req.body.role))) {
     return void res.status(403).json({ error: "You do not hold that role." });
@@ -87,8 +92,8 @@ app.post("/api/auth/role", async (req, res) => {
   res.json({ ok: true, activeRole: req.body.role });
 });
 
-app.post("/api/auth/logout", (req, res) => {
-  setCookie(res, endSession(req.headers.cookie));
+app.post("/api/auth/logout", async (req, res) => {
+  setCookie(res, await endSession(req.headers.cookie));
   res.json({ ok: true });
 });
 

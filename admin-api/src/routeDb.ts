@@ -4,6 +4,8 @@
 
 import { useAuthStore } from "./auth.js";
 import { pgAuthStore } from "./authData.js";
+import { useAdminState } from "./adminState.js";
+import { adminStatePg } from "./pg/adminStatePg.js";
 import { pq } from "./pgdb.js";
 import { calendarFor as calendarForMy } from "./calendar.js";
 import { calendarForPg } from "./pg/calendarPg.js";
@@ -93,7 +95,10 @@ import { listClasses as listClassesPg, classDetail as classDetailPg } from "./pg
 export const DB_DIALECT: "mysql" | "pg" = process.env.DB_DIALECT === "pg" ? "pg" : "mysql";
 const PG = DB_DIALECT === "pg";
 
-if (PG) useAuthStore(pgAuthStore);
+if (PG) {
+  useAuthStore(pgAuthStore);
+  useAdminState(adminStatePg);
+}
 
 function pick<F>(my: F, pgFn: F): F {
   return PG ? pgFn : my;

@@ -37,6 +37,7 @@ export const NAV: Record<RoleCode, NavSection[]> = {
     ] },
     { label: "People", items: [
       live("manage-learners", "Manage Learners"), live("manage-trainers", "Manage Trainers"),
+      live("admin-users", "Admin Users"),
     ] },
     { label: "Class Management", items: [
       live("classes", "All Classes"), live("class-create", "Create New Class"), live("class-ongoing", "Ongoing Classes"),
