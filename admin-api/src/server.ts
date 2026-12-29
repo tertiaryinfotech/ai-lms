@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from "express";
 import { chooseRole, describeSession, signInWithCode, signInWithPassword, sendSignInCode } from "./auth.js";
 import { NAV } from "./nav.js";
 import { endSession, getSession, type Session } from "./sessions.js";
+import { trainerOwnsRun } from "./trainerScope.js";
 import { isRoleCode } from "./roles.js";
 import { BUCKETS, type Bucket } from "./classes.js";
 import { CalendarError, type CalendarMode } from "./calendar.js";
@@ -362,14 +363,28 @@ app.get("/api/schedules/distribution", requireStaff, requireRoles(...COURSES_ROL
 }));
 
 const ATTENDANCE_ROLES = ["admin", "developer", "training_provider"];
+// A trainer sees a class's attendance and certificates only for their own classes (see trainerScope.ts).
+const RUN_VIEW_ROLES = [...ATTENDANCE_ROLES, "trainer"];
 
-app.get("/api/attendance/:runId", requireStaff, requireRoles(...ATTENDANCE_ROLES), asyncRoute(async (req, res) => {
+/** For the trainer role: the class in the URL must be one this trainer is assigned to. Other roles pass. */
+async function ownRunIfTrainer(req: Request, res: Response, next: NextFunction) {
+  const session = sessionOf(req);
+  if (session.activeRole !== "trainer") return next();
+  try {
+    if (await trainerOwnsRun(session.userId, Number(req.params.runId))) return next();
+  } catch (err) {
+    return next(err);
+  }
+  res.status(403).json({ error: "This class is not assigned to you." });
+}
+
+app.get("/api/attendance/:runId", requireStaff, requireRoles(...RUN_VIEW_ROLES), ownRunIfTrainer, asyncRoute(async (req, res) => {
   const view = await attendanceView(Number(req.params.runId));
   if (!view) return void res.status(404).json({ error: "Class not found." });
   res.json(view);
 }));
 
-app.get("/api/certificates/:runId", requireStaff, requireRoles(...ATTENDANCE_ROLES), asyncRoute(async (req, res) => {
+app.get("/api/certificates/:runId", requireStaff, requireRoles(...RUN_VIEW_ROLES), ownRunIfTrainer, asyncRoute(async (req, res) => {
   const roster = await certificateRoster(Number(req.params.runId));
   if (!roster) return void res.status(404).json({ error: "Class not found." });
   res.json(roster);
