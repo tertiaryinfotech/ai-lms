@@ -6,6 +6,9 @@ import { toolsApi } from "./api";
 import { LoginPage } from "./LoginPage";
 import { UsersPage } from "./UsersPage";
 import { ClassesPage } from "./ClassesPage";
+import { BrowseCoursesPage } from "./BrowseCoursesPage";
+import { BillingHistoryPage } from "./BillingHistoryPage";
+import { CertificateHistoryPage } from "./CertificateHistoryPage";
 import { CalendarPage } from "./CalendarPage";
 import { RegistrationsPage } from "./RegistrationsPage";
 import { CoursesPage } from "./CoursesPage";
@@ -108,12 +111,15 @@ function RolePicker({ me, onChosen, onSignOut }: { me: Me; onChosen: () => void;
 }
 
 /** Live screens by menu id. Each one reads the active role from the server; the menu only decides what is shown. */
-const screens: Record<string, (ctx: { actorId: number; isTrainingProvider: boolean }) => ReactNode> = {
+const screens: Record<string, (ctx: { actorId: number; isTrainingProvider: boolean; role: string }) => ReactNode> = {
   "admin-users": (c) => <UsersPage view="admin" actorId={c.actorId} isTrainingProvider={c.isTrainingProvider} />,
   "manage-learners": (c) => <UsersPage view="learner" actorId={c.actorId} isTrainingProvider={c.isTrainingProvider} />,
   "manage-trainers": (c) => <UsersPage view="trainer" actorId={c.actorId} isTrainingProvider={c.isTrainingProvider} />,
   classes: () => <ClassesPage key="all" bucket="all" />,
-  "my-classes": () => <ClassesPage key="my-classes" bucket="all" mine />,
+  "browse-courses": () => <BrowseCoursesPage />,
+  "billing-history": () => <BillingHistoryPage />,
+  "certificate-history": () => <CertificateHistoryPage />,
+  "my-classes": ({ role }) => <ClassesPage key="my-classes" bucket="all" scope={role === "learner" ? "learner" : "trainer"} />,
   "class-ongoing": () => <ClassesPage key="ongoing" bucket="ongoing" />,
   "class-upcoming": () => <ClassesPage key="upcoming" bucket="upcoming" />,
   "class-completed": () => <ClassesPage key="completed" bucket="completed" />,
@@ -379,7 +385,7 @@ function Shell({ me, nav, onRoleChanged, onSignOut }: { me: Me; nav: Nav; onRole
 
       <main className="content">
         {selected && screens[selected.id] ? (
-          screens[selected.id]({ actorId: me.user?.id ?? 0, isTrainingProvider: nav.role === "training_provider" })
+          screens[selected.id]({ actorId: me.user?.id ?? 0, isTrainingProvider: nav.role === "training_provider", role: nav.role })
         ) : selected ? (
           <section>
             <h1 className="page-title">{selected.label}</h1>

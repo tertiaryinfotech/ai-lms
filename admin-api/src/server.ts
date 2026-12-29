@@ -25,7 +25,7 @@ import {
   createClass, createLearner, createStaff, currencyRates, currencySymbols, deleteStaff, distributionReport,
   feedAllowed, getBadges, getCourse, getDescription, getLesson, getQuiz, getSeo, importTrainers, latestSearches,
   latestSignups, listAffiliates, listAllReviews, listAttributes, listAuditIssues, listBlogPosts, listCacheTypes,
-  listCartRules, listCatalogRules, listCategoryTree, listClasses, listCmsPages, listCoverCandidates, listCourses,
+  listBillingHistory, issuedCertificates, listCartRules, listCatalogRules, listCategoryTree, listClasses, listCmsPages, listCoverCandidates, listCourses,
   listEmailTemplates, listFeaturedReviews, listFormTemplates, listFundingTags, listHiring, listIndexers,
   listInvoices, listLeads, listLearnerGroups, listOrderStatuses, listRefunds, listRegistrations, listReschedules,
   listSchedules, listSearchTerms, listSitemaps, listStores, listTransactions, listUrlRewrites, listUsers,
@@ -326,6 +326,54 @@ app.get("/api/my-classes/:bucket", requireStaff, requireRoles("trainer"), asyncR
     q: typeof req.query.q === "string" ? req.query.q : undefined,
     page: Number(req.query.page) || 1,
     trainerUserId: sessionOf(req).userId ?? 0,
+  }));
+}));
+
+// Learner's own classes: the classes whose roster has the learner's email.
+app.get("/api/learner-classes/:bucket", requireStaff, requireRoles("learner"), asyncRoute(async (req, res) => {
+  const bucket = String(req.params.bucket);
+  if (!(BUCKETS as readonly string[]).includes(bucket)) return void res.status(404).json({ error: "Unknown list." });
+  const email = await signedInEmail(sessionOf(req).userId ?? 0);
+  res.json(await listClasses(bucket as Bucket, {
+    q: typeof req.query.q === "string" ? req.query.q : undefined,
+    page: Number(req.query.page) || 1,
+    learnerEmail: email,
+  }));
+}));
+
+// Learner Certificate History: the learner's classes that have an end date, with Issued / Pending and a download link when set.
+app.get("/api/certificate-history", requireStaff, requireRoles("learner"), asyncRoute(async (req, res) => {
+  const email = await signedInEmail(sessionOf(req).userId ?? 0);
+  const issued = new Map((await issuedCertificates(email)).map((c) => [c.runId, c.token]));
+  const base = (process.env.CERTIFICATE_DOWNLOAD_BASE ?? "").replace(/\/$/, "");
+  const rows: Array<{ runId: number; classId: string; courseTitle: string; startDate: string; endDate: string; issued: boolean; downloadUrl: string | null }> = [];
+  for (let page = 1, pages = 1; page <= pages; page++) {
+    const list = await listClasses("all", { page, learnerEmail: email });
+    pages = list.pages;
+    for (const r of list.rows) {
+      if (!r.endDate) continue;
+      const token = issued.get(r.runId);
+      rows.push({
+        runId: r.runId, classId: r.classId, courseTitle: r.courseTitle, startDate: r.startDate, endDate: r.endDate,
+        issued: token !== undefined,
+        downloadUrl: token && base ? `${base}/certificate/download/index?token=${encodeURIComponent(token)}` : null,
+      });
+    }
+  }
+  res.json({ rows });
+}));
+
+// Learner Billing History: the learner's own orders (read only).
+app.get("/api/billing-history", requireStaff, requireRoles("learner"), asyncRoute(async (req, res) => {
+  res.json(await listBillingHistory(await signedInEmail(sessionOf(req).userId ?? 0)));
+}));
+
+// Learner Browse Courses: every enabled course (the storefront shows every enabled course), searchable, read only.
+app.get("/api/browse-courses", requireStaff, requireRoles("learner"), asyncRoute(async (req, res) => {
+  res.json(await listCourses({
+    q: typeof req.query.q === "string" ? req.query.q : undefined,
+    status: "enabled",
+    page: Number(req.query.page) || 1,
   }));
 }));
 

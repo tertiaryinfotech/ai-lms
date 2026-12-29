@@ -166,6 +166,28 @@ export type CourseDetailDto = {
   levelId: number | null; levelOptions: { id: number; label: string }[];
 };
 
+export type BillingRowDto = { orderNumber: string; courseTitle: string; courseCode: string; type: string; invoiceNumber: string; date: string; status: string; isPaid: boolean; grandTotal: number };
+export type BillingHistoryDto = { rows: BillingRowDto[]; totals: { billed: number; paid: number; pending: number } };
+
+export type CertificateRowDto = { runId: number; classId: string; courseTitle: string; startDate: string; endDate: string; issued: boolean; downloadUrl: string | null };
+export type CertificateHistoryDto = { rows: CertificateRowDto[] };
+
+export const certificateHistoryApi = {
+  list: () => call<CertificateHistoryDto>("/api/certificate-history"),
+};
+
+export const billingApi = {
+  history: () => call<BillingHistoryDto>("/api/billing-history"),
+};
+
+export const browseApi = {
+  list: (q: string, page: number) => {
+    const params = new URLSearchParams({ page: String(page) });
+    if (q.trim()) params.set("q", q.trim());
+    return call<CourseListDto>(`/api/browse-courses?${params}`);
+  },
+};
+
 export const coursesApi = {
   list: (q: string, status: string, page: number) => {
     const params = new URLSearchParams({ page: String(page) });
@@ -408,10 +430,11 @@ export const attendanceApi = {
 };
 
 export const classesApi = {
-  list:(bucket: string, q: string, page: number, mine = false) => {
+  list:(bucket: string, q: string, page: number, scope?: "trainer" | "learner") => {
     const params = new URLSearchParams({ page: String(page) });
     if (q.trim()) params.set("q", q.trim());
-    return call<ClassListDto>(`/api/${mine ? "my-classes" : "classes"}/${bucket}?${params}`);
+    const base = scope === "trainer" ? "my-classes" : scope === "learner" ? "learner-classes" : "classes";
+    return call<ClassListDto>(`/api/${base}/${bucket}?${params}`);
   },
   detail: (runId: number) => call<ClassDetailDto>(`/api/classes/run/${runId}`),
   create: (body: ClassCreateDto) => call<{ ok: true; runId: number; classId: string; trainerAdded: boolean; trainerRequested: boolean }>("/api/classes", body),

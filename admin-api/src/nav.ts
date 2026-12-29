@@ -95,9 +95,9 @@ export const NAV: Record<RoleCode, NavSection[]> = {
   ],
   learner: [
     { label: "Menu", items: [
-      planned("my-classes", "My Classes"), live("learner-calendar", "Learner Calendar"),
-      planned("browse-courses", "Browse Courses"), planned("billing-history", "Billing History"),
-      planned("certificate-history", "Certificate History"),
+      live("my-classes", "My Classes"), live("learner-calendar", "Learner Calendar"),
+      live("browse-courses", "Browse Courses"), live("billing-history", "Billing History"),
+      live("certificate-history", "Certificate History"),
     ] },
   ],
   developer: [

@@ -23,7 +23,8 @@ function fmtDate(value: string | null): string {
 }
 const fmtTime = (value: string | null) => (value ? value.slice(0, 5) : "—");
 
-export function ClassesPage({ bucket, startCreate = false, mine = false }: { bucket: ClassBucket; startCreate?: boolean; mine?: boolean }) {
+export function ClassesPage({ bucket, startCreate = false, scope }: { bucket: ClassBucket; startCreate?: boolean; scope?: "trainer" | "learner" }) {
+  const mine = scope !== undefined;
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [data, setData] = useState<ClassListDto | null>(null);
@@ -36,11 +37,11 @@ export function ClassesPage({ bucket, startCreate = false, mine = false }: { buc
   useEffect(() => {
     let live = true;
     setError("");
-    classesApi.list(bucket, query, page, mine)
+    classesApi.list(bucket, query, page, scope)
       .then((res) => { if (live) setData(res); })
       .catch((err) => { if (live) setError(err instanceof ApiError ? err.message : "Could not load classes."); });
     return () => { live = false; };
-  }, [bucket, query, page, reload, mine]);
+  }, [bucket, query, page, reload, scope]);
 
   if (openRunId !== null) {
     return <ClassDetailView runId={openRunId} onBack={() => setOpenRunId(null)} />;

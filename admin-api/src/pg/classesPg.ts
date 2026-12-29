@@ -68,7 +68,7 @@ const FROM = `
   LEFT JOIN admin_user tu ON tu.user_id = cr.trainer_user_id
   ${HANDOVER_JOIN}`;
 
-export async function listClasses(bucket: Bucket, opts: { q?: string; page?: number; trainerUserId?: number }): Promise<ClassList> {
+export async function listClasses(bucket: Bucket, opts: { q?: string; page?: number; trainerUserId?: number; learnerEmail?: string }): Promise<ClassList> {
   const today = siteToday();
   const scope = bucketSql(bucket, today);
   const term = (opts.q ?? "").trim();
@@ -77,8 +77,10 @@ export async function listClasses(bucket: Bucket, opts: { q?: string; page?: num
     : { sql: "", params: [] as string[] };
   // A trainer's own list: only classes whose trainer account is this user.
   const mine = opts.trainerUserId
-    ? { sql: " AND cr.trainer_user_id = ?", params: [opts.trainerUserId] }
-    : { sql: "", params: [] as number[] };
+    ? { sql: " AND cr.trainer_user_id = ?", params: [opts.trainerUserId] as (number | string)[] }
+    : opts.learnerEmail
+      ? { sql: " AND EXISTS (SELECT 1 FROM course_run_enrolments le WHERE le.run_id = cr.run_id AND LOWER(TRIM(le.learner_email)) = ?)", params: [opts.learnerEmail.trim().toLowerCase()] as (number | string)[] }
+      : { sql: "", params: [] as (number | string)[] };
   const where = `WHERE cr.course_start_date IS NOT NULL AND ${scope.sql}${search.sql}${mine.sql}`;
   const nameId = await productNameAttributeId();
 
