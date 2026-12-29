@@ -98,6 +98,9 @@ export function ClassesPage({ bucket, startCreate = false, scope }: { bucket: Cl
             </tr>
           </thead>
           <tbody>
+            {!data && !error && (
+              <tr><td colSpan={mine ? 10 : 11}><Spinner /></td></tr>
+            )}
             {data && data.rows.length === 0 && (
               <tr><td colSpan={mine ? 10 : 11} className="table-empty">No classes found.</td></tr>
             )}
