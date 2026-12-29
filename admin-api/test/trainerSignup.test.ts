@@ -29,11 +29,15 @@ async function classRow(classId: string, start: string, end: string) {
 }
 
 before(async () => {
+  // PostgreSQL keeps sign-up attempt counts between runs, so clear this test IP's count.
+  if (process.env.DB_DIALECT === "pg") await query("DELETE FROM admin_attempt WHERE attempt_key LIKE ?", ["trainer-signup:" + IP + "%"]);
   await classRow(OPEN, future(30), future(31));
   await classRow(ENDED, "2020-01-01", "2020-01-02");
 });
 
 after(async () => {
+  // PostgreSQL keeps sign-up attempt counts between runs, so clear this test IP's count.
+  if (process.env.DB_DIALECT === "pg") await query("DELETE FROM admin_attempt WHERE attempt_key LIKE ?", ["trainer-signup:" + IP + "%"]);
   const ids = await query<{ user_id: number }>("SELECT user_id FROM admin_user WHERE email = ?", [NEW_EMAIL]);
   for (const { user_id: id } of ids) {
     await query("DELETE FROM admin_role WHERE user_id = ? AND role_type = 'U'", [id]);

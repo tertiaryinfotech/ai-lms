@@ -32,6 +32,8 @@ before(async () => {
 
 after(async () => {
   server.close();
+  // The lockout test leaves test accounts locked; PostgreSQL keeps that, so clear it for the other test files.
+  if (PG) await query("DELETE FROM admin_attempt WHERE attempt_key LIKE ?", ["%@local.test"]);
   await closeDb();
 });
 
