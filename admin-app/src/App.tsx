@@ -10,6 +10,7 @@ import { BrowseCoursesPage } from "./BrowseCoursesPage";
 import { BillingHistoryPage } from "./BillingHistoryPage";
 import { CertificateHistoryPage } from "./CertificateHistoryPage";
 import { CredentialsPage } from "./CredentialsPage";
+import { HelpSupportPage, ProfilePage } from "./AccountPages";
 import { CalendarPage } from "./CalendarPage";
 import { RegistrationsPage } from "./RegistrationsPage";
 import { CoursesPage } from "./CoursesPage";
@@ -298,6 +299,7 @@ function SidebarSection({ section, folds, selectedId, onSelect }: {
 
 function Shell({ me, nav, onRoleChanged, onSignOut }: { me: Me; nav: Nav; onRoleChanged: () => void; onSignOut: () => void }) {
   const [selected, setSelected] = useState<NavItem | null>(null);
+  const [accountView, setAccountView] = useState<"profile" | "help" | null>(null);
   const [pref, setPref] = useState<ThemePref>(getThemePref());
   const [menuOpen, setMenuOpen] = useState(false);
   const [roleOpen, setRoleOpen] = useState(false);
@@ -367,7 +369,18 @@ function Shell({ me, nav, onRoleChanged, onSignOut }: { me: Me; nav: Nav; onRole
                   <strong>{me.user?.name ?? "Signed in"}</strong>
                   {me.user?.email && <span>{me.user.email}</span>}
                 </div>
-                <button className="avatar-item" role="menuitem" onClick={onSignOut}>Sign out</button>
+                <button className="avatar-item" role="menuitem" onClick={() => { setAccountView("profile"); setMenuOpen(false); }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  My Profile
+                </button>
+                <button className="avatar-item" role="menuitem" onClick={() => { setAccountView("help"); setMenuOpen(false); }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  Help and Support
+                </button>
+                <button className="avatar-item" role="menuitem" onClick={onSignOut}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                  Sign out
+                </button>
               </div>
             )}
           </div>
@@ -381,13 +394,13 @@ function Shell({ me, nav, onRoleChanged, onSignOut }: { me: Me; nav: Nav; onRole
             section={section}
             folds={index > 0}
             selectedId={selected?.id ?? null}
-            onSelect={setSelected}
+            onSelect={(item) => { setAccountView(null); setSelected(item); }}
           />
         ))}
       </nav>
 
       <main className="content">
-        {selected && screens[selected.id] ? (
+        {accountView === "profile" ? <ProfilePage me={me} /> : accountView === "help" ? <HelpSupportPage /> : selected && screens[selected.id] ? (
           screens[selected.id]({ actorId: me.user?.id ?? 0, isTrainingProvider: nav.role === "training_provider", role: nav.role })
         ) : selected ? (
           <section>

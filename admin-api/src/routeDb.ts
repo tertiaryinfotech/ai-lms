@@ -31,6 +31,8 @@ import { certificateRosterPg } from "./pg/attendancePg.js";
 import { listInvoices as listInvoicesMy, listTransactions as listTransactionsMy } from "./sales.js";
 import { listBillingHistory as listBillingHistoryMy } from "./billing.js";
 import { issuedCertificates as issuedCertificatesMy } from "./certificateHistory.js";
+import { updateOwnName as updateOwnNameMy, changeOwnPassword as changeOwnPasswordMy } from "./profile.js";
+import { updateOwnNamePg, changeOwnPasswordPg } from "./pg/profilePg.js";
 import { issuedCertificatesPg } from "./pg/certificateHistoryPg.js";
 import { listBillingHistoryPg } from "./pg/billingPg.js";
 import { listInvoicesPg, listTransactionsPg } from "./pg/salesPg.js";
@@ -113,6 +115,8 @@ function pick<F>(my: F, pgFn: F): F {
 export const calendarFor = pick(calendarForMy, calendarForPg);
 export const listBillingHistory = pick(listBillingHistoryMy, listBillingHistoryPg);
 export const issuedCertificates = pick(issuedCertificatesMy, issuedCertificatesPg);
+export const updateOwnName = pick(updateOwnNameMy, updateOwnNamePg);
+export const changeOwnPassword = pick(changeOwnPasswordMy, changeOwnPasswordPg);
 export const signedInEmail = (userId: number) => (PG ? signedInEmailMy(userId, pq) : signedInEmailMy(userId));
 export const signedInName = (userId: number) => (PG ? signedInNameMy(userId, pq) : signedInNameMy(userId));
 export const addLearner = pick(addLearnerMy, addLearnerPg);

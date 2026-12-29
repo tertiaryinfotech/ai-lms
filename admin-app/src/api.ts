@@ -177,6 +177,11 @@ export const certificateHistoryApi = {
 };
 
 export type CredentialItemDto = { label: string; configured: boolean };
+export const profileApi = {
+  saveName: (firstname: string, lastname: string) => send<{ ok: true }>("PUT", "/api/profile", { firstname, lastname }),
+  changePassword: (current: string, password: string) => call<{ ok: true }>("/api/profile/password", { current, password }),
+};
+
 export const credentialsApi = {
   list: () => call<{ items: CredentialItemDto[] }>("/api/credentials"),
 };

@@ -25,7 +25,7 @@ import {
   createClass, createLearner, createStaff, currencyRates, currencySymbols, deleteStaff, distributionReport,
   feedAllowed, getBadges, getCourse, getDescription, getLesson, getQuiz, getSeo, importTrainers, latestSearches,
   latestSignups, listAffiliates, listAllReviews, listAttributes, listAuditIssues, listBlogPosts, listCacheTypes,
-  listBillingHistory, issuedCertificates, listCartRules, listCatalogRules, listCategoryTree, listClasses, listCmsPages, listCoverCandidates, listCourses,
+  listBillingHistory, issuedCertificates, updateOwnName, changeOwnPassword, listCartRules, listCatalogRules, listCategoryTree, listClasses, listCmsPages, listCoverCandidates, listCourses,
   listEmailTemplates, listFeaturedReviews, listFormTemplates, listFundingTags, listHiring, listIndexers,
   listInvoices, listLeads, listLearnerGroups, listOrderStatuses, listRefunds, listRegistrations, listReschedules,
   listSchedules, listSearchTerms, listSitemaps, listStores, listTransactions, listUrlRewrites, listUsers,
@@ -370,6 +370,16 @@ app.get("/api/credentials", requireStaff, requireRoles("training_provider"), asy
     { label: "Email sending (Resend)", configured: Boolean(process.env.RESEND_API_KEY) },
     { label: "Database connection", configured: Boolean(pg ? process.env.PG_URL : process.env.DB_PASSWORD) },
   ] });
+}));
+
+// My Profile: the signed-in user changes their own name, or their own password (current password required).
+app.put("/api/profile", requireStaff, asyncRoute(async (req, res) => {
+  await updateOwnName(sessionOf(req).userId ?? 0, String(req.body?.firstname ?? ""), String(req.body?.lastname ?? ""));
+  res.json({ ok: true });
+}));
+app.post("/api/profile/password", requireStaff, asyncRoute(async (req, res) => {
+  await changeOwnPassword(sessionOf(req).userId ?? 0, String(req.body?.current ?? ""), String(req.body?.password ?? ""));
+  res.json({ ok: true });
 }));
 
 // Learner Billing History: the learner's own orders (read only).

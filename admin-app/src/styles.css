@@ -140,6 +140,8 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--t1); font: inherit; font-size: 13px; cursor: pointer;
 }
 .avatar-item:hover { background: var(--d4); }
+.avatar-item { display: flex; align-items: center; gap: 10px; }
+.avatar-item svg { flex: none; color: var(--t4); }
 
 .sidebar {
   position: fixed; top: 56px; left: 0; bottom: 0; width: 250px; z-index: 10;
