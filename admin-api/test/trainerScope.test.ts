@@ -96,3 +96,20 @@ test("admin opens any class", async () => {
   assert.equal((await call(`/api/attendance/${OTHER_RUN}`, { cookie })).status, 200);
   assert.equal((await call(`/api/attendance/${OWN_RUN}`, { cookie })).status, 200);
 });
+
+test("trainer's My Classes lists only the classes assigned to them", async () => {
+  const cookie = await signIn(TRAINER, "trainer");
+  const mine = await call("/api/my-classes/all?q=C9909", { cookie });
+  assert.equal(mine.status, 200);
+  const ids = mine.json.rows.map((r: { classId: string }) => r.classId);
+  assert.deepEqual(ids, ["C990971"]);
+  assert.equal((await call("/api/classes/all?q=C9909", { cookie })).status, 403);
+});
+
+test("admin's class list still shows every class", async () => {
+  const cookie = await signIn(ADMIN);
+  const all = await call("/api/classes/all?q=C9909", { cookie });
+  assert.equal(all.status, 200);
+  const ids = all.json.rows.map((r: { classId: string }) => r.classId).sort();
+  assert.deepEqual(ids, ["C990971", "C990972"]);
+});

@@ -80,7 +80,7 @@ export const NAV: Record<RoleCode, NavSection[]> = {
   ],
   trainer: [
     { label: "Menu", items: [
-      planned("my-classes", "My Classes"), live("trainer-calendar", "Trainer Calendar"),
+      live("my-classes", "My Classes"), live("trainer-calendar", "Trainer Calendar"),
       live("e-attendance", "E-Attendance"), planned("workflows", "Agentic Workflows"),
     ] },
     { label: "Tools", items: [

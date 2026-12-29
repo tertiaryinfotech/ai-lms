@@ -113,6 +113,7 @@ const screens: Record<string, (ctx: { actorId: number; isTrainingProvider: boole
   "manage-learners": (c) => <UsersPage view="learner" actorId={c.actorId} isTrainingProvider={c.isTrainingProvider} />,
   "manage-trainers": (c) => <UsersPage view="trainer" actorId={c.actorId} isTrainingProvider={c.isTrainingProvider} />,
   classes: () => <ClassesPage key="all" bucket="all" />,
+  "my-classes": () => <ClassesPage key="my-classes" bucket="all" mine />,
   "class-ongoing": () => <ClassesPage key="ongoing" bucket="ongoing" />,
   "class-upcoming": () => <ClassesPage key="upcoming" bucket="upcoming" />,
   "class-completed": () => <ClassesPage key="completed" bucket="completed" />,

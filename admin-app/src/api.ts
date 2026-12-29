@@ -408,10 +408,10 @@ export const attendanceApi = {
 };
 
 export const classesApi = {
-  list:(bucket: string, q: string, page: number) => {
+  list:(bucket: string, q: string, page: number, mine = false) => {
     const params = new URLSearchParams({ page: String(page) });
     if (q.trim()) params.set("q", q.trim());
-    return call<ClassListDto>(`/api/classes/${bucket}?${params}`);
+    return call<ClassListDto>(`/api/${mine ? "my-classes" : "classes"}/${bucket}?${params}`);
   },
   detail: (runId: number) => call<ClassDetailDto>(`/api/classes/run/${runId}`),
   create: (body: ClassCreateDto) => call<{ ok: true; runId: number; classId: string; trainerAdded: boolean; trainerRequested: boolean }>("/api/classes", body),

@@ -23,24 +23,24 @@ function fmtDate(value: string | null): string {
 }
 const fmtTime = (value: string | null) => (value ? value.slice(0, 5) : "—");
 
-export function ClassesPage({ bucket, startCreate = false }: { bucket: ClassBucket; startCreate?: boolean }) {
+export function ClassesPage({ bucket, startCreate = false, mine = false }: { bucket: ClassBucket; startCreate?: boolean; mine?: boolean }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [data, setData] = useState<ClassListDto | null>(null);
   const [error, setError] = useState("");
   const [openRunId, setOpenRunId] = useState<number | null>(null);
-  const [creating, setCreating] = useState(startCreate);
+  const [creating, setCreating] = useState(startCreate && !mine);
   const [notice, setNotice] = useState("");
   const [reload, setReload] = useState(0);
 
   useEffect(() => {
     let live = true;
     setError("");
-    classesApi.list(bucket, query, page)
+    classesApi.list(bucket, query, page, mine)
       .then((res) => { if (live) setData(res); })
       .catch((err) => { if (live) setError(err instanceof ApiError ? err.message : "Could not load classes."); });
     return () => { live = false; };
-  }, [bucket, query, page, reload]);
+  }, [bucket, query, page, reload, mine]);
 
   if (openRunId !== null) {
     return <ClassDetailView runId={openRunId} onBack={() => setOpenRunId(null)} />;
@@ -53,7 +53,7 @@ export function ClassesPage({ bucket, startCreate = false }: { bucket: ClassBuck
           <ClassIcon />
           {data?.title ?? "Classes"}
         </h1>
-        <button className="btn btn-primary" onClick={() => setCreating(true)}>Create class</button>
+        {!mine && <button className="btn btn-primary" onClick={() => setCreating(true)}>Create class</button>}
       </div>
 
       {notice && <p className="msg-note" role="status">{notice}</p>}
@@ -92,14 +92,14 @@ export function ClassesPage({ bucket, startCreate = false }: { bucket: ClassBuck
               <th>Invitation</th>
               <th>Learners</th>
               <th>Status</th>
-              <th aria-label="Actions" />
+              {!mine && <th aria-label="Actions" />}
             </tr>
           </thead>
           <tbody>
             {data && data.rows.length === 0 && (
-              <tr><td colSpan={11} className="table-empty">No classes found.</td></tr>
+              <tr><td colSpan={mine ? 10 : 11} className="table-empty">No classes found.</td></tr>
             )}
-            {data?.rows.map((r) => <ClassTableRow key={r.runId} row={r} onOpen={() => setOpenRunId(r.runId)} />)}
+            {data?.rows.map((r) => <ClassTableRow key={r.runId} row={r} onOpen={mine ? undefined : () => setOpenRunId(r.runId)} />)}
           </tbody>
         </table>
       </div>
@@ -109,7 +109,7 @@ export function ClassesPage({ bucket, startCreate = false }: { bucket: ClassBuck
   );
 }
 
-function ClassTableRow({ row, onOpen }: { row: ClassRowDto; onOpen: () => void }) {
+function ClassTableRow({ row, onOpen }: { row: ClassRowDto; onOpen?: () => void }) {
   return (
     <tr>
       <td className="tabular">{row.classId}</td>
@@ -126,7 +126,7 @@ function ClassTableRow({ row, onOpen }: { row: ClassRowDto; onOpen: () => void }
       </td>
       <td className="tabular">{row.learners}</td>
       <td><span className={statusClass(row.status)}>{row.status}</span></td>
-      <td><button className="btn btn-link" onClick={onOpen}>Details</button></td>
+      {onOpen && <td><button className="btn btn-link" onClick={onOpen}>Details</button></td>}
     </tr>
   );
 }

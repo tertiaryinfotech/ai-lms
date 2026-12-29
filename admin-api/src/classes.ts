@@ -156,19 +156,23 @@ const FROM = `
   LEFT JOIN admin_user tu ON tu.user_id = cr.trainer_user_id
   ${HANDOVER_JOIN}`;
 
-export async function listClasses(bucket: Bucket, opts: { q?: string; page?: number }): Promise<ClassList> {
+export async function listClasses(bucket: Bucket, opts: { q?: string; page?: number; trainerUserId?: number }): Promise<ClassList> {
   const today = siteToday();
   const scope = bucketSql(bucket, today);
   const term = (opts.q ?? "").trim();
   const search = term
     ? { sql: " AND (cr.class_id LIKE ? OR cr.course_sku LIKE ? OR pn.value LIKE ?)", params: Array(3).fill(`%${escapeLike(term)}%`) }
     : { sql: "", params: [] as string[] };
-  const where = `WHERE cr.course_start_date IS NOT NULL AND ${scope.sql}${search.sql}`;
+  // A trainer's own list: only classes whose trainer account is this user.
+  const mine = opts.trainerUserId
+    ? { sql: " AND cr.trainer_user_id = ?", params: [opts.trainerUserId] }
+    : { sql: "", params: [] as number[] };
+  const where = `WHERE cr.course_start_date IS NOT NULL AND ${scope.sql}${search.sql}${mine.sql}`;
   const nameId = await productNameAttributeId();
 
   const [countRow] = await q<{ n: number }>(
     `SELECT COUNT(*) AS n ${FROM} ${where}`,
-    [nameId, ...scope.params, ...search.params],
+    [nameId, ...scope.params, ...search.params, ...mine.params],
   );
   const total = Number(countRow?.n ?? 0);
   const pages = total > 0 ? Math.ceil(total / CLASS_PAGE_SIZE) : 1;
@@ -189,7 +193,7 @@ export async function listClasses(bucket: Bucket, opts: { q?: string; page?: num
        ${FROM} ${where}
       ORDER BY ${ORDER[bucket]}
       LIMIT ? OFFSET ?`,
-    [nameId, ...scope.params, ...search.params, CLASS_PAGE_SIZE, (page - 1) * CLASS_PAGE_SIZE],
+    [nameId, ...scope.params, ...search.params, ...mine.params, CLASS_PAGE_SIZE, (page - 1) * CLASS_PAGE_SIZE],
   );
 
   return {

@@ -318,6 +318,17 @@ app.get("/api/classes/:bucket", requireStaff, requireRoles(...CLASSES_ROLES), as
   }));
 }));
 
+// Trainer's own classes only (the trainer sees just the runs assigned to them).
+app.get("/api/my-classes/:bucket", requireStaff, requireRoles("trainer"), asyncRoute(async (req, res) => {
+  const bucket = String(req.params.bucket);
+  if (!(BUCKETS as readonly string[]).includes(bucket)) return void res.status(404).json({ error: "Unknown list." });
+  res.json(await listClasses(bucket as Bucket, {
+    q: typeof req.query.q === "string" ? req.query.q : undefined,
+    page: Number(req.query.page) || 1,
+    trainerUserId: sessionOf(req).userId ?? 0,
+  }));
+}));
+
 const COURSES_ROLES = ["admin", "developer"];
 app.get("/api/courses", requireStaff, requireRoles(...COURSES_ROLES), asyncRoute(async (req, res) => {
   res.json(await listCourses({
