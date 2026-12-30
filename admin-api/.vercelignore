@@ -1,0 +1,7 @@
+node_modules
+.env*
+reference-dec14
+test
+scripts
+sql
+seed-classes.mts
