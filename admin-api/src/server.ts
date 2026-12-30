@@ -19,6 +19,7 @@ import { isCalendarMode, feedPath, signatureMatches } from "./ics.js";
 import { marketingLogTail } from "./cronJobs.js";
 import { subscribeToMailerlite } from "./mailerlite.js";
 import { fetchLmsTrainers } from "./trainerImport.js";
+import { getAdvsafeCourse, updateAdvsafeCourse } from "./pg/coursesPg.js";
 import {
   adminDashboard, apiSummary, addLearner, assignTrainer, attendanceView, auditScanners, buildIcs,
   calendarEmailsOf, calendarFor, certificateRoster, changeRegistrationStatus, classDetail, configuredJobs,
@@ -417,6 +418,20 @@ app.get("/api/courses/:id", requireStaff, requireRoles(...COURSES_ROLES), asyncR
   if (!course) return void res.status(404).json({ error: "Course not found." });
   res.json(course);
 }));
+
+// Advance Safe course editor (PostgreSQL only: the as_course table, sql/pg/advsafe-courses.sql).
+app.get("/api/advsafe/courses/:id", requireStaff, requireRoles(...COURSES_ROLES), asyncRoute(async (req, res) => {
+  const course = await getAdvsafeCourse(Number(req.params.id));
+  if (!course) return void res.status(404).json({ error: "Course not found." });
+  res.json(course);
+}));
+
+app.post("/api/advsafe/courses/:id", requireStaff, requireRoles(...COURSES_ROLES), asyncRoute((req, res) =>
+  userAction(res, async () => {
+    const course = await updateAdvsafeCourse(Number(req.params.id), req.body ?? {});
+    if (!course) throw new UserError(404, "Course not found.");
+    return course;
+  })));
 
 app.post("/api/courses/:id/badges", requireStaff, requireRoles(...COURSES_ROLES), asyncRoute((req, res) =>
   userAction(res, async () => setBadges(Number(req.params.id), Array.isArray(req.body?.badges) ? req.body.badges.map(String) : []))));

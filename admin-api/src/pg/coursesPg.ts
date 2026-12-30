@@ -1,6 +1,6 @@
-// PostgreSQL port of the Manage Courses list (src/courses.ts listCourses). Same rules and output; the SQL differs:
-// LIKE -> ILIKE (MySQL's LIKE ignores case, PostgreSQL's does not), `IN (?)` with an array -> `= ANY(?)`
-// (node-pg sends an array as one PostgreSQL array, not a list of values).
+// Manage Courses list on PostgreSQL, read from the Advance Safe course table (as_course, sql/pg/advsafe-courses.sql).
+// Same output shape as src/courses.ts listCourses (the MySQL side still reads the Tertiary catalogue).
+// The Advance Safe courses have no code or price yet: sku is the storefront slug, price stays 0.
 
 import { pq } from "../pgdb.js";
 import { COURSE_PAGE_SIZE, type CourseList } from "../courses.js";
@@ -9,59 +9,26 @@ export { COURSE_PAGE_SIZE };
 
 const escapeLike = (value: string) => value.replace(/[\\%_]/g, (c) => `\\${c}`);
 
-const CODES = ["name", "status", "price", "duration", "software", "level"] as const;
-
-/** EAV attribute ids of the catalogue attributes we show. A missing attribute maps to 0, which matches no value. */
-async function attributeIds(): Promise<Record<(typeof CODES)[number], number>> {
-  const rows = await pq<{ attribute_code: string; attribute_id: number }>(
-    `SELECT a.attribute_code, a.attribute_id FROM eav_attribute a
-       JOIN eav_entity_type t ON t.entity_type_id = a.entity_type_id
-      WHERE t.entity_type_code = 'catalog_product' AND a.attribute_code = ANY(?)`,
-    [[...CODES]],
-  );
-  const found = new Map(rows.map((r) => [r.attribute_code, Number(r.attribute_id)]));
-  return Object.fromEntries(CODES.map((c) => [c, found.get(c) ?? 0])) as Record<(typeof CODES)[number], number>;
-}
-
-// Shared FROM clause. Parameters in order: name, status, price, duration, software, level attribute ids.
-const FROM = `
-  FROM catalog_product_entity pe
-  LEFT JOIN catalog_product_entity_varchar pn  ON pn.entity_id = pe.entity_id  AND pn.attribute_id  = ? AND pn.store_id = 0
-  LEFT JOIN catalog_product_entity_int     psi ON psi.entity_id = pe.entity_id AND psi.attribute_id = ? AND psi.store_id = 0
-  LEFT JOIN catalog_product_entity_decimal pp  ON pp.entity_id = pe.entity_id  AND pp.attribute_id  = ? AND pp.store_id = 0
-  LEFT JOIN catalog_product_entity_decimal pd  ON pd.entity_id = pe.entity_id  AND pd.attribute_id  = ? AND pd.store_id = 0
-  LEFT JOIN catalog_product_entity_int     swi ON swi.entity_id = pe.entity_id AND swi.attribute_id = ? AND swi.store_id = 0
-  LEFT JOIN eav_attribute_option_value     swo ON swo.option_id = swi.value    AND swo.store_id = 0
-  LEFT JOIN catalog_product_entity_int     lvi ON lvi.entity_id = pe.entity_id AND lvi.attribute_id = ? AND lvi.store_id = 0
-  LEFT JOIN eav_attribute_option_value     lvo ON lvo.option_id = lvi.value    AND lvo.store_id = 0`;
-
 export async function listCourses(opts: { q?: string; status?: string; page?: number }): Promise<CourseList> {
-  const ids = await attributeIds();
   const term = (opts.q ?? "").trim();
-  const conditions = ["pe.entity_type_id = (SELECT entity_type_id FROM eav_entity_type WHERE entity_type_code = 'catalog_product')"];
-  const params: (string | number)[] = [ids.name, ids.status, ids.price, ids.duration, ids.software, ids.level];
+  const conditions: string[] = [];
+  const params: (string | number | boolean)[] = [];
   if (term) {
-    conditions.push("(pe.sku ILIKE ? OR pn.value ILIKE ?)");
+    conditions.push("(slug ILIKE ? OR title ILIKE ?)");
     params.push(`%${escapeLike(term)}%`, `%${escapeLike(term)}%`);
   }
-  if (opts.status === "enabled") { conditions.push("psi.value = 1"); }
-  if (opts.status === "disabled") { conditions.push("psi.value = 2"); }
-  const where = `WHERE ${conditions.join(" AND ")}`;
+  if (opts.status === "enabled") conditions.push("enabled = TRUE");
+  if (opts.status === "disabled") conditions.push("enabled = FALSE");
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
 
-  const [countRow] = await pq<{ n: number }>(`SELECT COUNT(*) AS n ${FROM} ${where}`, params);
+  const [countRow] = await pq<{ n: number }>(`SELECT COUNT(*) AS n FROM as_course ${where}`, params);
   const total = Number(countRow?.n ?? 0);
   const pages = Math.max(1, Math.ceil(total / COURSE_PAGE_SIZE));
   const page = Math.min(Math.max(1, Math.floor(opts.page ?? 1)), pages);
 
-  const rows = await pq<{
-    id: number; sku: string; name: string | null; status_value: number | null; price: string | null;
-    duration: string | null; software: string | null; level: string | null;
-  }>(
-    `SELECT pe.entity_id AS id, pe.sku, pn.value AS name, psi.value AS status_value,
-            pp.value AS price, pd.value AS duration, swo.value AS software, lvo.value AS level
-     ${FROM} ${where}
-     ORDER BY pe.entity_id DESC
-     LIMIT ? OFFSET ?`,
+  const rows = await pq<{ id: number; slug: string; title: string; category: string; duration: string; enabled: boolean }>(
+    `SELECT id, slug, title, category, duration, enabled FROM as_course ${where}
+     ORDER BY sort_order ASC, id ASC LIMIT ? OFFSET ?`,
     [...params, COURSE_PAGE_SIZE, (page - 1) * COURSE_PAGE_SIZE],
   );
 
@@ -69,13 +36,79 @@ export async function listCourses(opts: { q?: string; status?: string; page?: nu
     page, pages, total,
     rows: rows.map((r) => ({
       id: Number(r.id),
-      sku: r.sku ?? "",
-      name: r.name ?? "",
-      status: Number(r.status_value) === 1 ? "Enabled" : "Disabled",
-      type: r.software ?? "",
-      level: r.level ?? "",
-      duration: Number(r.duration ?? 0),
-      price: Number(r.price ?? 0),
+      sku: r.slug,
+      name: r.title,
+      status: r.enabled ? "Enabled" : "Disabled",
+      type: r.category,
+      level: "",
+      duration: Number.parseFloat(r.duration) || 0,
+      price: 0,
     })),
   };
+}
+
+// ── One course: the editor's read and save (Advance Safe course page content) ──
+
+export const AS_CATEGORIES = ["first-aid", "fire-safety", "traffic-control", "workplace-safety", "soft-skills"] as const;
+
+export type AdvsafeCourse = {
+  id: number; slug: string; title: string; subtitle: string; category: string; duration: string; enabled: boolean;
+  code: string; fee: string; excerpt: string; image: string; banner: string; overview: string;
+  outcomes: string[]; outline: string[];
+};
+
+const COURSE_COLUMNS = `id, slug, title, subtitle, category, duration, enabled, code, fee, excerpt, image, banner, overview, outcomes, outline`;
+
+function toCourse(r: Record<string, unknown>): AdvsafeCourse {
+  return {
+    id: Number(r.id), slug: String(r.slug), title: String(r.title), subtitle: String(r.subtitle), category: String(r.category),
+    duration: String(r.duration), enabled: Boolean(r.enabled), code: String(r.code), fee: String(r.fee),
+    excerpt: String(r.excerpt), image: String(r.image), banner: String(r.banner), overview: String(r.overview),
+    outcomes: (r.outcomes as string[]) ?? [], outline: (r.outline as string[]) ?? [],
+  };
+}
+
+export async function getAdvsafeCourse(id: number): Promise<AdvsafeCourse | null> {
+  const [row] = await pq<Record<string, unknown>>(`SELECT ${COURSE_COLUMNS} FROM as_course WHERE id = ?`, [id]);
+  return row ? toCourse(row) : null;
+}
+
+export type AdvsafeCourseInput = Omit<AdvsafeCourse, "id" | "slug">;
+
+const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const lines = (v: unknown) => (Array.isArray(v) ? v.map((x) => text(x, 500)).filter(Boolean) : []);
+
+/** Checks and cleans the editor's input. Errors are plain messages for the screen. */
+export function checkAdvsafeCourse(input: Record<string, unknown>): AdvsafeCourseInput {
+  const title = text(input.title, 200);
+  if (!title) throw new Error("Title is required.");
+  const category = text(input.category, 40);
+  if (!(AS_CATEGORIES as readonly string[]).includes(category)) throw new Error("Choose a category.");
+  return {
+    title,
+    subtitle: text(input.subtitle, 200),
+    category,
+    duration: text(input.duration, 40),
+    enabled: input.enabled === true,
+    code: text(input.code, 40),
+    fee: text(input.fee, 20),
+    excerpt: text(input.excerpt, 600),
+    image: text(input.image, 300),
+    banner: text(input.banner, 300),
+    overview: text(input.overview, 20000),
+    outcomes: lines(input.outcomes),
+    outline: lines(input.outline),
+  };
+}
+
+export async function updateAdvsafeCourse(id: number, input: Record<string, unknown>): Promise<AdvsafeCourse | null> {
+  const c = checkAdvsafeCourse(input);
+  const [row] = await pq<Record<string, unknown>>(
+    `UPDATE as_course SET title = ?, subtitle = ?, category = ?, duration = ?, enabled = ?, code = ?, fee = ?, excerpt = ?,
+       image = ?, banner = ?, overview = ?, outcomes = ?, outline = ?, updated_at = now()
+     WHERE id = ? RETURNING ${COURSE_COLUMNS}`,
+    [c.title, c.subtitle, c.category, c.duration, c.enabled, c.code, c.fee, c.excerpt, c.image, c.banner, c.overview,
+     JSON.stringify(c.outcomes), JSON.stringify(c.outline), id],
+  );
+  return row ? toCourse(row) : null;
 }
