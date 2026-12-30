@@ -68,6 +68,12 @@ function toCourse(r: Record<string, unknown>): AdvsafeCourse {
   };
 }
 
+/** Enabled courses for the public storefront (no login). */
+export async function listPublicAdvsafeCourses(): Promise<AdvsafeCourse[]> {
+  const rows = await pq<Record<string, unknown>>(`SELECT ${COURSE_COLUMNS} FROM as_course WHERE enabled = TRUE ORDER BY sort_order, id`);
+  return rows.map(toCourse);
+}
+
 export async function getAdvsafeCourse(id: number): Promise<AdvsafeCourse | null> {
   const [row] = await pq<Record<string, unknown>>(`SELECT ${COURSE_COLUMNS} FROM as_course WHERE id = ?`, [id]);
   return row ? toCourse(row) : null;

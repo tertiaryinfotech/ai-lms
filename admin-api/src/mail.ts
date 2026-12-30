@@ -24,7 +24,10 @@ async function deliver({ to, subject, html }: Message): Promise<void> {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from, to: [to], subject, html }),
     });
-    if (!response.ok) throw new Error(`Resend refused the email (HTTP ${response.status})`);
+    if (!response.ok) {
+      const detail = (await response.text()).slice(0, 300);
+      throw new Error(`Resend refused the email (HTTP ${response.status}): ${detail}`);
+    }
     return;
   }
   await transport.sendMail({ from, to, subject, html });

@@ -20,6 +20,9 @@ import { marketingLogTail } from "./cronJobs.js";
 import { subscribeToMailerlite } from "./mailerlite.js";
 import { fetchLmsTrainers } from "./trainerImport.js";
 import { getAdvsafeCourse, updateAdvsafeCourse } from "./pg/coursesPg.js";
+import { getContent, getPublicBlogPost, isContentKind, listContent, saveContent } from "./pg/advsafeContentPg.js";
+import { listPublicAdvsafeCourses } from "./pg/coursesPg.js";
+import { checkRegistration, createRegistration } from "./pg/advsafeRegistrationPg.js";
 import {
   adminDashboard, apiSummary, addLearner, assignTrainer, attendanceView, auditScanners, buildIcs,
   calendarEmailsOf, calendarFor, certificateRoster, changeRegistrationStatus, classDetail, configuredJobs,
@@ -38,6 +41,25 @@ import {
 const app = express();
 app.disable("x-powered-by");
 app.use(express.json({ limit: "64kb" }));
+
+// Public read-only Advance Safe content for the storefront: enabled rows only, no login.
+// Only the Advance Safe storefront may read it from a browser (CORS allow-list).
+const PUBLIC_ORIGINS = ["https://advsafe-site.vercel.app", "https://advsafe-site-thevalley-basketball-network.vercel.app", "http://localhost:5180"];
+// Preview deployments of the storefront get a per-deployment address.
+const PUBLIC_PREVIEW = /^https:\/\/advsafe-site-[a-z0-9]+-thevalley-basketball-network\.vercel\.app$/;
+app.use("/api/public/advsafe", (req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && (PUBLIC_ORIGINS.includes(origin) || PUBLIC_PREVIEW.test(origin))) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Methods", "GET");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    return void res.status(204).end();
+  }
+  next();
+});
 
 const setCookie = (res: Response, header: string) => res.append("Set-Cookie", header);
 
@@ -431,6 +453,67 @@ app.post("/api/advsafe/courses/:id", requireStaff, requireRoles(...COURSES_ROLES
     const course = await updateAdvsafeCourse(Number(req.params.id), req.body ?? {});
     if (!course) throw new UserError(404, "Course not found.");
     return course;
+  })));
+
+// Public storefront read (see the CORS note above the content routes).
+app.get("/api/public/advsafe/:kind", asyncRoute(async (req, res) => {
+  const kind = String(req.params.kind);
+  res.setHeader("Cache-Control", "public, max-age=60, s-maxage=60");
+  if (kind === "courses") return void res.json(await listPublicAdvsafeCourses());
+  // Only published storefront content. Registrations hold personal data and are never public.
+  if (!isContentKind(kind) || kind === "registrations") return void res.status(404).json({ error: "Unknown content type." });
+  const rows = (await listContent(kind)).filter((r) => r.enabled !== false);
+  // Blog list without article bodies: each body is fetched when its page opens.
+  res.json(kind === "blog" ? rows.map(({ blocks: _blocks, ...summary }) => summary) : rows);
+}));
+
+app.get("/api/public/advsafe/blog/:slug", asyncRoute(async (req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=60, s-maxage=60");
+  const post = await getPublicBlogPost(String(req.params.slug));
+  if (!post) return void res.status(404).json({ error: "Not found." });
+  res.json(post);
+}));
+
+// Course registration from the storefront (no login). Form errors are shown as they are; anything else is generic.
+app.post("/api/public/advsafe/registrations", asyncRoute(async (req, res) => {
+  let input: ReturnType<typeof checkRegistration>;
+  try {
+    input = checkRegistration(req.body ?? {});
+  } catch (err) {
+    return void res.status(400).json({ error: (err as Error).message });
+  }
+  try {
+    const { id } = await createRegistration(input);
+    res.status(201).json({ id });
+  } catch (err) {
+    if ((err as Error).message.startsWith("This class is no longer")) return void res.status(400).json({ error: (err as Error).message });
+    console.error("registration save failed", (err as Error).message);
+    res.status(500).json({ error: "Could not save the registration. Please try again or contact us." });
+  }
+}));
+
+// Advance Safe content (PostgreSQL only: sql/pg/advsafe-content.sql). Kinds: categories, blog, pages, faqs.
+app.get("/api/advsafe/content/:kind", requireStaff, requireRoles(...COURSES_ROLES), asyncRoute(async (req, res) => {
+  const kind = String(req.params.kind);
+  if (!isContentKind(kind)) return void res.status(404).json({ error: "Unknown content type." });
+  res.json(await listContent(kind));
+}));
+
+app.get("/api/advsafe/content/:kind/:id", requireStaff, requireRoles(...COURSES_ROLES), asyncRoute(async (req, res) => {
+  const kind = String(req.params.kind);
+  if (!isContentKind(kind)) return void res.status(404).json({ error: "Unknown content type." });
+  const row = await getContent(kind, Number(req.params.id));
+  if (!row) return void res.status(404).json({ error: "Not found." });
+  res.json(row);
+}));
+
+app.post("/api/advsafe/content/:kind/:id", requireStaff, requireRoles(...COURSES_ROLES), asyncRoute((req, res) =>
+  userAction(res, async () => {
+    const kind = String(req.params.kind);
+    if (!isContentKind(kind)) throw new UserError(404, "Unknown content type.");
+    const row = await saveContent(kind, Number(req.params.id), req.body ?? {});
+    if (!row) throw new UserError(404, "Not found.");
+    return row;
   })));
 
 app.post("/api/courses/:id/badges", requireStaff, requireRoles(...COURSES_ROLES), asyncRoute((req, res) =>
