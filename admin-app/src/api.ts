@@ -198,6 +198,22 @@ export const browseApi = {
   },
 };
 
+export type AdvsafeCourseDto = {
+  id: number; slug: string; title: string; subtitle: string; category: string; duration: string; enabled: boolean;
+  code: string; fee: string; excerpt: string; image: string; banner: string; overview: string;
+  outcomes: string[]; outline: string[];
+};
+export type AdvsafeCourseInput = Omit<AdvsafeCourseDto, "id" | "slug">;
+export const ADVSAFE_CATEGORIES = [
+  { slug: "first-aid", name: "First Aid" }, { slug: "fire-safety", name: "Fire Safety" },
+  { slug: "traffic-control", name: "Traffic Control" }, { slug: "workplace-safety", name: "Workplace Safety" },
+  { slug: "soft-skills", name: "Soft Skills" },
+] as const;
+export const advsafeCoursesApi = {
+  get: (id: number) => call<AdvsafeCourseDto>(`/api/advsafe/courses/${id}`),
+  save: (id: number, input: AdvsafeCourseInput) => call<AdvsafeCourseDto>(`/api/advsafe/courses/${id}`, input),
+};
+
 export const coursesApi = {
   list: (q: string, status: string, page: number) => {
     const params = new URLSearchParams({ page: String(page) });
