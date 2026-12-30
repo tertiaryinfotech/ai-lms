@@ -300,3 +300,79 @@ button, input, select { font: inherit; color: inherit; }
 .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--b2); border-top-color: var(--blue); animation: spin .8s linear infinite; flex: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+
+/* Sign-in screens: layout and colours of the ai-mms admin login (colours matched from its screenshot) */
+.auth-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; font-family: "Poppins", sans-serif; }
+.auth-left { background: linear-gradient(160deg, #0b1f4d 0%, #1e3a8a 55%, #1f9bb5 100%); color: #fff; padding: 56px 64px; display: flex; flex-direction: column; }
+.auth-logo { background: #fff; border-radius: 12px; padding: 10px 16px; width: fit-content; }
+.auth-logo img { display: block; height: 56px; width: auto; }
+.auth-tag { margin: 48px 0 8px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #60a5fa; font-weight: 600; }
+.auth-title { font-family: "Montserrat", sans-serif; font-size: 2rem; line-height: 1.2; margin: 0 0 16px; color: #fff; }
+.auth-intro { font-size: 1rem; opacity: .9; max-width: 520px; margin: 0 0 28px; }
+.auth-features { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 22px 24px; max-width: 520px; }
+.auth-features-head { margin: 0 0 14px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #93c5fd; font-weight: 600; }
+.auth-feature { display: flex; flex-direction: column; margin-bottom: 14px; }
+.auth-feature strong { font-family: "Montserrat", sans-serif; font-size: .98rem; }
+.auth-feature span { font-size: .88rem; opacity: .8; }
+.auth-powered { margin-top: auto; font-size: .85rem; opacity: .8; }
+.auth-right { background: #111827; color: #e5e7eb; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
+.auth-form { width: 100%; max-width: 420px; }
+.auth-welcome { margin: 0; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #60a5fa; font-weight: 600; }
+.auth-form h2 { font-family: "Montserrat", sans-serif; font-size: 1.8rem; margin: 6px 0 18px; color: #fff; }
+.auth-sub { margin: 0; color: #9ca3af; font-size: .95rem; }
+.auth-stack { display: flex; flex-direction: column; gap: 12px; }
+.auth-label { font-size: .9rem; font-weight: 600; color: #e5e7eb; margin-top: 6px; }
+.auth-input { font: inherit; padding: 13px 14px; border: 1px solid #374151; border-radius: 10px; background: #1f2937; color: #f3f4f6; }
+.auth-input::placeholder { color: #6b7280; }
+.auth-input:focus { outline: 2px solid #3b82f6; border-color: transparent; }
+.auth-primary { font: inherit; font-weight: 600; padding: 14px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; cursor: pointer; margin-top: 6px; }
+.auth-primary:hover { background: #1d4ed8; }
+.auth-primary:disabled { opacity: .6; cursor: default; }
+.auth-google { font: inherit; padding: 13px; border: 1px solid #d1d5db; border-radius: 10px; background: #f9fafb; color: #6b7280; cursor: not-allowed; }
+.auth-or { text-align: center; color: #9ca3af; font-size: .85rem; margin: 4px 0; }
+.auth-link { background: none; border: 0; padding: 0; font: inherit; color: #60a5fa; text-decoration: underline; cursor: pointer; }
+.auth-alt { text-align: center; margin: 18px 0 0; }
+.auth-error { color: #f87171; min-height: 1.2em; font-size: .9rem; margin: 10px 0 0; }
+.auth-footer { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 28px; border-top: 1px solid #1f2937; padding-top: 18px; font-size: .85rem; }
+.auth-footer a { color: #9ca3af; }
+@media (max-width: 860px) { .auth-page { grid-template-columns: minmax(0, 1fr); } .auth-page > * { min-width: 0; } .auth-features { max-width: 100%; } .auth-title { font-size: 1.5rem; } .auth-left { padding: 32px 24px; } }
+/* Sign-in right panel follows the light theme (default). Left panel keeps the ai-mms gradient. */
+:root[data-theme="light"] .auth-right { background: #ffffff; color: #1f2937; }
+:root[data-theme="light"] .auth-welcome, :root[data-theme="light"] .auth-link { color: #2563eb; }
+:root[data-theme="light"] .auth-form h2 { color: #0f1d47; }
+:root[data-theme="light"] .auth-sub { color: #4b5563; }
+:root[data-theme="light"] .auth-label { color: #1f2937; }
+:root[data-theme="light"] .auth-input { background: #ffffff; color: #111827; border-color: #d1d5db; }
+:root[data-theme="light"] .auth-input::placeholder { color: #9ca3af; }
+:root[data-theme="light"] .auth-input:focus { outline-color: #2563eb; }
+:root[data-theme="light"] .auth-google { background: #f9fafb; color: #4b5563; }
+:root[data-theme="light"] .auth-or { color: #6b7280; }
+:root[data-theme="light"] .auth-error { color: #dc2626; }
+:root[data-theme="light"] .auth-footer { border-top-color: #e5e7eb; }
+:root[data-theme="light"] .auth-footer a { color: #4b5563; }
+
+/* Role picker (after sign-in, several roles): same icons, copy and card layout as ai-mms, in the light theme with a compact card. */
+.role-select-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #f3f6fb; font-family: "Poppins", sans-serif; box-sizing: border-box; }
+.role-select-card { box-sizing: border-box; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 10px 30px rgba(15, 29, 71, .10); width: 420px; max-width: 100%; padding: 32px 28px 24px; color: #1f2937; }
+.rs-logo { text-align: center; margin-bottom: 18px; }
+.rs-logo img { height: 48px; width: auto; border-radius: 10px; background: #fff; padding: 4px 8px; box-shadow: 0 2px 8px rgba(15, 29, 71, .12); }
+.rs-title { text-align: center; color: #0f1d47; font-family: "Montserrat", sans-serif; font-size: 20px; font-weight: 700; margin: 0 0 4px; line-height: 1.25; }
+.rs-subtitle { text-align: center; color: #6b7280; font-size: 13px; margin: 0 0 18px; }
+.rs-welcome { text-align: center; color: #2563eb; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 6px; }
+.rs-instruction { text-align: center; color: #4b5563; font-size: 13px; margin: 0 0 16px; line-height: 1.45; }
+.role-select-card .role-card { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; margin: 0 0 10px; background: #ffffff; border: 1px solid #d1d5db; border-radius: 10px; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+.role-select-card .role-card:hover { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 1px #2563eb; }
+.role-select-card .role-card:focus-visible { outline: 2px solid rgba(37, 99, 235, .45); outline-offset: 2px; }
+.role-card-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex-shrink: 0; color: #2563eb; }
+.role-card-icon > svg { width: 18px; height: 18px; display: block; }
+.role-card-info { flex: 1; min-width: 0; }
+.role-card-name { color: #111827; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.role-card-desc { color: #6b7280; font-size: 12px; line-height: 1.35; }
+.role-card-arrow { color: #9ca3af; font-size: 16px; flex-shrink: 0; }
+.rs-error { text-align: center; min-height: 1.2em; margin: 4px 0 0; }
+.rs-footer { text-align: center; margin-top: 10px; }
+.rs-signout { background: none; border: 0; color: #2563eb; font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer; margin-bottom: 14px; }
+.rs-signout:hover { color: #1d4ed8; }
+.rs-site-link { color: #6b7280; font-size: 12px; line-height: 1.6; }
+.rs-site-link a { color: #2563eb; text-decoration: none; }
+.rs-site-link a:hover { text-decoration: underline; }

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/learnerlogin", "destination": "/index.html" },
+    { "source": "/adminlogin", "destination": "/index.html" },
+    { "source": "/learnerlogin/(.*)", "destination": "/index.html" },
+    { "source": "/adminlogin/(.*)", "destination": "/index.html" }
+  ]
+}

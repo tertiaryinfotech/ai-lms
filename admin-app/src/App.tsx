@@ -42,6 +42,7 @@ import { ToolsPage } from "./ToolsPage";
 import { NavIcon } from "./NavIcon";
 import { getThemePref, setThemePref } from "./theme";
 import type { ThemePref } from "./theme";
+import { ROLE_ICONS, ROLE_DESCRIPTIONS } from "./roleIcons";
 
 type Phase =
   | { kind: "loading" }
@@ -92,21 +93,32 @@ function RolePicker({ me, onChosen, onSignOut }: { me: Me; onChosen: () => void;
     }
   }
   return (
-    <div className="login-wrap">
-      <div className="login-card">
-        <h1>Choose a role</h1>
-        <p className="sub">Signed in as {me.user?.name}. Pick the role to work in.</p>
-        <div className="role-list">
-          {me.roles.map((r) => (
-            <button key={r.code} className="role-option" onClick={() => choose(r.code)}>
-              <strong>{r.label}</strong>
-              <span>Open the {r.label} menu</span>
-            </button>
-          ))}
+    <div className="role-select-page">
+      <div className="role-select-card">
+        <div className="rs-logo">
+          <img src="/advance-safe-logo.png" alt="Advance Safe Consultants" />
         </div>
-        <div className="row-end" style={{ marginTop: 14 }}>
-          <span className="msg-error">{error}</span>
-          <button className="btn-link btn" onClick={onSignOut}>Sign out</button>
+        <h1 className="rs-title">Advance Safe Consultants</h1>
+        <p className="rs-subtitle">Management System</p>
+        <p className="rs-welcome">Welcome back, {me.user?.name}!</p>
+        <p className="rs-instruction">You have access to multiple roles. Please select one to continue:</p>
+        {me.roles.map((r) => (
+          <button key={r.code} type="button" className="role-card" onClick={() => choose(r.code)}>
+            <span className="role-card-icon" dangerouslySetInnerHTML={{ __html: ROLE_ICONS[r.code] ?? "" }} />
+            <div className="role-card-info">
+              <div className="role-card-name">{r.label}</div>
+              {ROLE_DESCRIPTIONS[r.code] && <div className="role-card-desc">{ROLE_DESCRIPTIONS[r.code]}</div>}
+            </div>
+            <span className="role-card-arrow">&#x203A;</span>
+          </button>
+        ))}
+        <p className="msg-error rs-error">{error}</p>
+        <div className="rs-footer">
+          <button type="button" className="rs-signout" onClick={onSignOut}>Sign in with a different account</button>
+          <div className="rs-site-link">
+            Browse our courses at<br />
+            <a href="https://advsafe-site.vercel.app/">https://advsafe-site.vercel.app/</a>
+          </div>
         </div>
       </div>
     </div>
@@ -310,7 +322,7 @@ function Shell({ me, nav, onRoleChanged, onSignOut }: { me: Me; nav: Nav; onRole
   return (
     <>
       <header className="topbar">
-        <div className="brand">Advance Safe Consultants <span>Management System</span></div>
+        <div className="brand"><img src="/advance-safe-logo.png" alt="Advance Safe Consultants" height={32} style={{ display: "block", marginBottom: 4 }} /><span>Management System</span></div>
         <div className="topbar-right">
           <button
             className="icon-btn"

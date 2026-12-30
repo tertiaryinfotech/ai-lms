@@ -1,4 +1,4 @@
-// Theme: Dark is the default, as in the PHP admin; System follows the device; Light is explicit.
+// Theme: Light is the default (client request 2026-12-30); System follows the device; Dark is explicit.
 // <html data-theme> always holds the resolved value, so CSS only ever reads data-theme.
 
 export type ThemePref = "system" | "light" | "dark";
@@ -7,7 +7,7 @@ const media = window.matchMedia("(prefers-color-scheme: dark)");
 
 export function getThemePref(): ThemePref {
   const v = localStorage.getItem(KEY);
-  return v === "light" || v === "system" || v === "dark" ? v : "dark";
+  return v === "light" || v === "system" || v === "dark" ? v : "light";
 }
 
 function apply(pref: ThemePref) {
