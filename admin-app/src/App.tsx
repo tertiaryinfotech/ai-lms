@@ -28,13 +28,13 @@ import { HiringPage } from "./HiringPage";
 import { AffiliatesPage } from "./AffiliatesPage";
 import { PriceRulesPage } from "./PriceRulesPage";
 import { FormTemplatesPage } from "./FormTemplatesPage";
-import { RescheduleRequestsPage, WithdrawalRefundPage, CmsPagesPage, AllReviewsPage, LearnerGroupsPage, CacheTypesPage } from "./AdminListPages";
+import { RescheduleRequestsPage, WithdrawalRefundPage, AllReviewsPage, LearnerGroupsPage, CacheTypesPage } from "./AdminListPages";
 import { ProformaPage } from "./ProformaPage";
-import { CategoriesPage, AttributesPage, FundingTagsPage } from "./CatalogPages";
+import { AttributesPage, FundingTagsPage } from "./CatalogPages";
 import { MarketingDashboardPage } from "./MarketingDashboardPage";
 import { AdminDashboardPage } from "./AdminDashboardPage";
 import { ApiSummaryPage } from "./ApiSummaryPage";
-import { BlogPostsPage } from "./BlogPostsPage";
+import { AdvsafeContentPage } from "./AdvsafeContentPage";
 import { CronJobsPage } from "./CronJobsPage";
 import { BulkCoversPage } from "./BulkCoversPage";
 import { AuditIssuesPage } from "./AuditIssuesPage";
@@ -167,9 +167,12 @@ const screens: Record<string, (ctx: { actorId: number; isTrainingProvider: boole
   "form-builder": () => <FormTemplatesPage />,
   "reschedule-requests": () => <RescheduleRequestsPage />,
   "withdrawal-refund": () => <WithdrawalRefundPage />,
-  cms: () => <CmsPagesPage />,
+  cms: () => <AdvsafeContentPage kind="pages" />,
+  faqs: () => <AdvsafeContentPage kind="faqs" />,
+  schedules: () => <AdvsafeContentPage kind="classes" />,
+  "website-registrations": () => <AdvsafeContentPage kind="registrations" />,
   "reviews-all": () => <AllReviewsPage />,
-  categories: () => <CategoriesPage />,
+  categories: () => <AdvsafeContentPage kind="categories" />,
   attributes: () => <AttributesPage />,
   "funding-tags": () => <FundingTagsPage />,
   "marketing-dashboard": () => <MarketingDashboardPage />,
@@ -179,7 +182,7 @@ const screens: Record<string, (ctx: { actorId: number; isTrainingProvider: boole
   cache: () => <CacheTypesPage />,
   "api-summary": () => <ApiSummaryPage />,
   "currency-symbols": () => <SystemListPage mode="currency-symbols" />,
-  blog: () => <BlogPostsPage />,
+  blog: () => <AdvsafeContentPage kind="blog" />,
   "cron-jobs": () => <CronJobsPage />,
   "bulk-ai-covers": () => <BulkCoversPage />,
   "audit-issues": () => <AuditIssuesPage />,

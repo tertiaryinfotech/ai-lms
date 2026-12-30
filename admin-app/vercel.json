@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://advsafe-admin-api.vercel.app/api/:path*" },
     { "source": "/learnerlogin", "destination": "/index.html" },
     { "source": "/adminlogin", "destination": "/index.html" },
     { "source": "/learnerlogin/(.*)", "destination": "/index.html" },

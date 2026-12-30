@@ -214,6 +214,15 @@ export const advsafeCoursesApi = {
   save: (id: number, input: AdvsafeCourseInput) => call<AdvsafeCourseDto>(`/api/advsafe/courses/${id}`, input),
 };
 
+export type AdvsafeContentKind = "categories" | "blog" | "pages" | "faqs" | "classes" | "registrations";
+
+export const advsafeContentApi = {
+  list: (kind: AdvsafeContentKind) => call<Record<string, unknown>[]>(`/api/advsafe/content/${kind}`),
+  get: (kind: AdvsafeContentKind, id: number) => call<Record<string, unknown>>(`/api/advsafe/content/${kind}/${id}`),
+  save: (kind: AdvsafeContentKind, id: number, input: Record<string, unknown>) =>
+    call<Record<string, unknown>>(`/api/advsafe/content/${kind}/${id}`, input),
+};
+
 export const coursesApi = {
   list: (q: string, status: string, page: number) => {
     const params = new URLSearchParams({ page: String(page) });
