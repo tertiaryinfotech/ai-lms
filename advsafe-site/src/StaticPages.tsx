@@ -73,7 +73,7 @@ export function LocationPage() {
   );
 }
 
-const FAQS: { q: string; a: string }[] = [
+export const FAQS: { q: string; a: string }[] = [
   { q: "What types of courses does Advance Safe offer?", a: "Advance Safe offers a wide range of workplace safety and first aid training courses including Occupational First Aid, CPR + AED, Standard First Aid, Fire Safety & Fire Watch training, Traffic Control & Banksman safety, bizSAFE Level 2 risk management, power tool safety, and other workplace safety skills designed to meet regulatory and operational needs in Singapore." },
   { q: "Are your courses accredited or recognised in Singapore?", a: "Yes. Many of our courses are accredited or recognised under relevant Singapore authorities such as the Ministry of Manpower (MOM), the Singapore Resuscitation and First Aid Council (SRFAC), National Registry of Coaches (NROC), Early Childhood Development Agency (ECDA), and other workplace safety frameworks." },
   { q: "Who are your courses suitable for?", a: "Our courses are suitable for employees, safety officers, supervisors, and individuals across industries who need workplace safety certifications, compliance training, or emergency response skills. Specific suitability can vary by course, so check the individual course page for detailed guidance." },

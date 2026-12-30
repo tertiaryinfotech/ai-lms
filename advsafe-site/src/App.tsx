@@ -5,7 +5,10 @@ import { CATEGORIES, COURSES, SOURCE_SITE } from "./data/courses";
 import type { Course, CategorySlug } from "./data/courses";
 import { COURSE_DETAILS } from "./data/courseDetails";
 import { LegalPage } from "./StaticPages";
+import { SchedulePage } from "./SchedulePage";
+import { RegisterPage } from "./RegisterPage";
 import { CmsPage } from "./CmsPage";
+import { CONTENT_API } from "./content";
 
 import { BLOG_POSTS } from "./data/cmsPages";
 import { COURSE_BANNERS } from "./data/courseBanners";
@@ -478,12 +481,16 @@ function BlogPostPage() {
   const [missing, setMissing] = useState(false);
   useEffect(() => {
     let live = true;
-    import("./data/cmsPosts").then((m) => {
-      if (!live) return;
-      const p = m.CMS_POSTS["post-" + slug];
-      if (p) setPage(p);
-      else setMissing(true);
-    });
+    // The database copy of the article first; the bundled copy is the fallback if the API cannot answer.
+    fetch(`${CONTENT_API}/api/public/advsafe/blog/${slug}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((post: { title: string; blocks: CmsPageData["blocks"] }) => { if (live) setPage({ title: post.title, banner: "", blocks: post.blocks }); })
+      .catch(() => import("./data/cmsPosts").then((m) => {
+        if (!live) return;
+        const p = m.CMS_POSTS["post-" + slug];
+        if (p) setPage(p);
+        else setMissing(true);
+      }));
     return () => { live = false; };
   }, [slug]);
   if (missing) return <NotFound />;
@@ -510,7 +517,7 @@ function CoursePage() {
       banner={COURSE_BANNERS[course.slug] ?? "/images/pages/our-courses-2/courses-banner.jpg"}
       intro={
         <div className="cms-cta">
-          <a className="btn btn-primary btn-pill" href={`${SOURCE_SITE}/courses/${course.slug}/`}>Course Date and Registration</a>
+          <Link className="btn btn-primary btn-pill" to={`/courses/schedule?course=${encodeURIComponent(course.slug)}`}>Course Date and Registration</Link>
           <Link className="btn btn-primary btn-pill" to="/contact">Enquire Now</Link>
         </div>
       }
@@ -579,6 +586,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/courses" element={<CourseIndex />} />
           <Route path="/courses/course/:slug" element={<CoursePage />} />
+          <Route path="/courses/schedule" element={<SchedulePage />} />
+          <Route path="/courses/register" element={<RegisterPage />} />
           <Route path="/courses/:category" element={<CategoryPage />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
