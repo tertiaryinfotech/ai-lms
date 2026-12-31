@@ -14,6 +14,8 @@
   --font-body: "Poppins", sans-serif;
 }
 * { box-sizing: border-box; }
+/* a long unbroken word (from the database content) wraps instead of pushing the page wider than the phone screen */
+body { overflow-wrap: break-word; }
 body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--white); line-height: 1.6; }
 img { max-width: 100%; }
 a { color: var(--blue); }
