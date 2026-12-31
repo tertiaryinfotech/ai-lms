@@ -185,6 +185,12 @@ h2 { font-size: 1.6rem; margin-top: 0; }
 .main-nav a.active { color: #555; }
 .main-nav .nav-contact { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #333; border: 1px solid #c9c9c9; border-radius: 999px; padding: 14px 26px; font-weight: 500; }
 .main-nav .nav-contact:hover { background: #f4f8ff; }
+/* Desktop header as on the client site: links start after the logo with 50px between them, then search and Contact Us at the right edge (search first). */
+@media (min-width: 901px) {
+  .main-nav { flex: 1; gap: 50px; padding-left: 131px; }
+  .main-nav .search-btn { order: 0; margin-left: auto; }
+  .main-nav .nav-contact { order: 1; }
+}
 .main-nav .nav-contact svg { color: #444; }
 .search-btn { color: #222; }
 
