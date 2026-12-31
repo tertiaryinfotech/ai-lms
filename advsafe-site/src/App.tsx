@@ -200,6 +200,8 @@ function CourseCard({ course }: { course: Course }) {
 }
 
 /** The two slides of the client home banner (the client's slider), in order. */
+const BookIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ marginRight: 10, verticalAlign: "-2px" }}><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V3zm2 4v2h8V7H7zm0 4v2h8v-2H7z" /></svg>;
+
 const HOME_SLIDES = [
   { image: "/images/home/hero-construction.jpg", title: "Your Trusted Training and Safety Solutions", text: "Advance Safe Consultants Pte Ltd is a company in Singapore which consists of professional development and safety consultants with years of experience in the industries.", primary: { label: "Explore Our Full Course Catalog", to: "/courses" }, secondary: { label: "Protect Your Workplace with Our WSH Services", to: "/wsh-services" } },
   { image: "/images/home/child-first-aid-banner.jpg", title: "Become Certified in Child First Aid – Sign Up Now!", text: "Learn critical life-saving skills for pediatric emergencies. Our Child First Aid course is accredited by SRFAC, recognized by ECDA, and eligible for SkillsFuture credits.", primary: { label: "Sign Up Today and Get Certified in Child First Aid!", href: `${SOURCE_SITE}/courses/child-first-aid-cfa/` }, secondary: { label: "Learn More About Our Accredited Child First Aid Course", to: "/courses/course/child-first-aid-cfa" } },
@@ -307,9 +309,9 @@ function Home() {
           <h1>{hero.title}</h1>
           <p>{hero.text}</p>
           {"href" in hero.primary
-            ? <a className="btn btn-primary btn-pill btn-block" href={hero.primary.href}>{hero.primary.label}</a>
-            : <Link className="btn btn-primary btn-pill btn-block" to={hero.primary.to}>{hero.primary.label}</Link>}
-          <Link className="btn btn-teal btn-pill btn-block" to={hero.secondary.to}>{hero.secondary.label}</Link>
+            ? <a className="btn btn-primary btn-pill btn-block" href={hero.primary.href}><BookIcon />{hero.primary.label}</a>
+            : <Link className="btn btn-primary btn-pill btn-block" to={hero.primary.to}><BookIcon />{hero.primary.label}</Link>}
+          <Link className="btn btn-teal btn-pill btn-block" to={hero.secondary.to}><BookIcon />{hero.secondary.label}</Link>
           <div className="home-hero-dots" role="group" aria-label="Banner slides">
             {HOME_SLIDES.map((_, i) => (
               <button key={i} type="button" aria-label={`Slide ${i + 1}`} aria-pressed={i === slide} className={i === slide ? "active" : ""} onClick={() => setSlide(i)} />
