@@ -382,6 +382,8 @@ body { overflow-x: hidden; }
 
 /* Pixel pass 2: client headings are Poppins bold italic; course learning outcomes are white cards on the light band. */
 .legal-inner[class*="cms-page-course-"] h2 { font-weight: 700; color: #000; line-height: 52px; letter-spacing: -1.35px; }
+/* FAQ and Location banners are 266px on the client site; the others stay 286px. */
+.legal-hero:has(+ .legal-body > .legal-inner.cms-page-faq), .legal-hero:has(+ .legal-body > .legal-inner.cms-page-location) { min-height: 266px; }
 /* Content-page section headings are Poppins bold italic 40px on the client site (FAQ, Location, Join Us, Reviews, WSH). */
 .cms-inner h2 { font-family: "Poppins", sans-serif; font-weight: 700; }
 .legal-inner[class*="cms-page-course-"] p:not(.legal-crumbs) { font-family: "Montserrat", sans-serif; font-size: 14px; font-weight: 500; line-height: 21px; color: #737373; }
