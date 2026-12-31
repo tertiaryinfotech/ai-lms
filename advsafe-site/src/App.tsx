@@ -50,8 +50,28 @@ function Header() {
           <span /><span /><span />
         </button>
         <nav className="main-nav" aria-label="Main" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) closeMenu(); }}>
-          <NavLink className="desk" to="/about">About Us</NavLink>
-          <NavLink className="desk" to="/courses">Our Courses</NavLink>
+          {/* Desktop hover menus, as on the client's site: About Us and Our Courses open their pages' links. */}
+          <div className="desk desk-drop">
+            <NavLink to="/about">About Us</NavLink>
+            <div className="desk-panel about-panel">
+              <Link to="/about">Vision &amp; Mission</Link>
+              <Link to="/our-client-reviews">Our Client Reviews</Link>
+              <Link to="/join-us">Join Us</Link>
+            </div>
+          </div>
+          <div className="desk desk-drop">
+            <NavLink to="/courses">Our Courses</NavLink>
+            <div className="desk-panel courses-panel">
+              {CATEGORIES.map((c) => (
+                <div key={c.slug}>
+                  <Link className="desk-cat" to={`/courses/${c.slug}`}>{c.name}</Link>
+                  {COURSES.filter((x) => x.category === c.slug).map((x) => (
+                    <Link key={x.slug} to={`/courses/course/${x.slug}`}>{x.title}</Link>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
           <NavLink className="desk" to="/location">Location</NavLink>
           <NavLink className="desk" to="/faq">FAQs</NavLink>
           <div className="m-menu">
@@ -129,7 +149,7 @@ function Footer() {
         </div>
         <div>
           <h4>Contact</h4>
-          <p>21 Woodlands Close #06-44<br />Primz Bizhub, Singapore 737854</p>
+          <p>21 Woodlands Close<br />#06-44, Primz Bizhub Singapore 737854</p>
           <p><a href="tel:+6562524456">+65 6252 4456</a></p>
         </div>
         <div>
@@ -164,7 +184,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <div className="container">Company UEN Number : 201210970H<br />Copyright © 2026 Advance Safe Consultants. All rights reserved.</div>
+        <div className="container">Company UEN Number - 201210970H<br />Copyright © 2026 Advance Safe Consultants. All rights reserved.</div>
       </div>
     </footer>
   );
