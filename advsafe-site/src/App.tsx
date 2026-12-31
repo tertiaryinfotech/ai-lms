@@ -444,7 +444,7 @@ function CourseIndex({ category }: { category?: CategorySlug }) {
     <>
       <section className="legal-hero" style={{ backgroundImage: "url(/images/pages/our-courses-2/courses-banner.jpg)" }}>
         <div className="legal-hero-inner">
-          <h1>{category ? "Tailored Courses For Every Need" : "Our Courses"}</h1>
+          <h1>{category ? <>Tailored Courses for<br />Every Need</> : "Our Courses"}</h1>
           <p className="legal-crumbs"><Link to="/">Home</Link> <span className="sep">/</span> <strong>Our Courses</strong></p>
         </div>
       </section>
