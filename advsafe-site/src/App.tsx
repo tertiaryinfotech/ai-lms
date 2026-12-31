@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { Link, NavLink, Route, Routes, useLocation, useParams } from "react-router-dom";
-import { CATEGORIES, COURSES, SOURCE_SITE } from "./data/courses";
+import { CATEGORIES, COURSES } from "./data/courses";
 import type { Course, CategorySlug } from "./data/courses";
 import { COURSE_DETAILS } from "./data/courseDetails";
 import { LegalPage } from "./StaticPages";
@@ -204,7 +204,7 @@ const BookIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="cur
 
 const HOME_SLIDES = [
   { image: "/images/home/hero-construction.jpg", title: "Your Trusted Training and Safety Solutions", text: "Advance Safe Consultants Pte Ltd is a company in Singapore which consists of professional development and safety consultants with years of experience in the industries.", primary: { label: "Explore Our Full Course Catalog", to: "/courses" }, secondary: { label: "Protect Your Workplace with Our WSH Services", to: "/wsh-services" } },
-  { image: "/images/home/child-first-aid-banner.jpg", title: "Become Certified in Child First Aid – Sign Up Now!", text: "Learn critical life-saving skills for pediatric emergencies. Our Child First Aid course is accredited by SRFAC, recognized by ECDA, and eligible for SkillsFuture credits.", primary: { label: "Sign Up Today and Get Certified in Child First Aid!", href: `${SOURCE_SITE}/courses/child-first-aid-cfa/` }, secondary: { label: "Learn More About Our Accredited Child First Aid Course", to: "/courses/course/child-first-aid-cfa" } },
+  { image: "/images/home/child-first-aid-banner.jpg", title: "Become Certified in Child First Aid – Sign Up Now!", text: "Learn critical life-saving skills for pediatric emergencies. Our Child First Aid course is accredited by SRFAC, recognized by ECDA, and eligible for SkillsFuture credits.", primary: { label: "Sign Up Today and Get Certified in Child First Aid!", to: "/courses/course/child-first-aid-cfa" }, secondary: { label: "Learn More About Our Accredited Child First Aid Course", to: "/courses/course/child-first-aid-cfa" } },
 ];
 
 /** The five featured courses of the client home page, in its order (three show at a time). */
@@ -308,9 +308,7 @@ function Home() {
         <div className="home-hero-copy">
           <h1>{hero.title}</h1>
           <p>{hero.text}</p>
-          {"href" in hero.primary
-            ? <a className="btn btn-primary btn-pill btn-block" href={hero.primary.href}><BookIcon />{hero.primary.label}</a>
-            : <Link className="btn btn-primary btn-pill btn-block" to={hero.primary.to}><BookIcon />{hero.primary.label}</Link>}
+          <Link className="btn btn-primary btn-pill btn-block" to={hero.primary.to}><BookIcon />{hero.primary.label}</Link>
           <Link className="btn btn-teal btn-pill btn-block" to={hero.secondary.to}><BookIcon />{hero.secondary.label}</Link>
           <div className="home-hero-dots" role="group" aria-label="Banner slides">
             {HOME_SLIDES.map((_, i) => (
