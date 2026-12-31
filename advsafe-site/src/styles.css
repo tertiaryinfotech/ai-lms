@@ -296,6 +296,8 @@ h2 { font-size: 1.6rem; margin-top: 0; }
 .cms-inner .cms-list.cms-arrows li { color: #555; }
 .cms-inner .cms-features { width: 100vw; position: relative; left: 50%; transform: translateX(-50%); background: #f4f7fb; box-sizing: border-box; padding: 50px max(20px, calc((100vw - 1120px) / 2)); margin: 40px 0 30px; max-width: none; }
 .cms-inner .cms-features .cms-feature { background: transparent; }
+/* The full-width feature band is 100vw, which includes the scrollbar; clip the 15px so the page does not scroll sideways. */
+body { overflow-x: hidden; }
 .cms-band { width: 100vw; position: relative; left: 50%; transform: translateX(-50%); background: #f4f7fb; box-sizing: border-box; padding: 60px max(20px, calc((100vw - 1120px) / 2)); margin: 40px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
 .cms-band .cms-img { margin: 0; }
 .cms-band .cms-img img { height: auto; }
