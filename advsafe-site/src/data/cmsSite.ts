@@ -786,7 +786,7 @@ export const CMS_PAGES: Record<string, CmsPage> = {
    ],
    [
     "p",
-    "Drop your profile via our Google form, shortlisted applicants will be contacted."
+    "Send your profile to training@advancesafe.com.sg, shortlisted applicants will be contacted."
    ],
    [
     "p",
