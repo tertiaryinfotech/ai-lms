@@ -49,9 +49,10 @@ const PUBLIC_ORIGINS = ["https://advsafe-site.vercel.app", "https://advsafe-site
 const PUBLIC_PREVIEW = /^https:\/\/advsafe-site-[a-z0-9]+-thevalley-basketball-network\.vercel\.app$/;
 app.use("/api/public/advsafe", (req, res, next) => {
   const origin = req.headers.origin;
+  // Vary on every response: a copy cached for a request without an Origin must not be served to a browser that sends one.
+  res.setHeader("Vary", "Origin");
   if (origin && (PUBLIC_ORIGINS.includes(origin) || PUBLIC_PREVIEW.test(origin))) {
     res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
   }
   if (req.method === "OPTIONS") {
     res.setHeader("Access-Control-Allow-Methods", "GET");
