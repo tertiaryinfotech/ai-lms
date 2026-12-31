@@ -174,11 +174,11 @@ const HOME_SLIDES = [
 
 /** The five featured courses of the client home page, in its order (three show at a time). */
 const HOME_FEATURED = [
-  { slug: "child-first-aid-cfa", title: "Child First Aid (Asynchronous & Practical) | First Aid Training Singapore", excerpt: "Master essential Child First Aid skills in this 2.5-day blended course. Accredited by SRFAC and recognized by ECDA to meet childcare center requirements." },
   { slug: "courses-cert-first-aid-aed-bfa", title: "CERT First Aid + AED Course | Life-Saving Skills in Singapore", excerpt: "Master life-saving skills in first aid, CPR, AED use, and emergency response in this CERT First Aid + AED course to act swiftly during emergencies." },
   { slug: "bizsafe-level-2-develop-risk-management-implementation-plan", title: "bizSAFE Level 2 Course | Risk Management & WSH Compliance", excerpt: "Master the creation and implementation of a Risk Management Plan in the bizSAFE Level 2 course. Gain skills in hazard identification, risk control strategies, and WSH compliance." },
   { slug: "effective-customer-relationships-in-retail", title: "Effective Customer Relationships in Retail | WSQ PWM Retail Course", excerpt: "Meet PWM retail training requirement and learn how to build strong customer relationships, improve communication, and boost customer satisfaction and loyalty." },
   { slug: "occupational-first-aid-ofac", title: "Occupational First Aid Course | Workplace Training in Singapore", excerpt: "OFAC teaches first aid for workplace emergencies, CPR, trauma management, and safety practices under the WSH Act. Ideal for employees and workplace responders." },
+  { slug: "child-first-aid-cfa", title: "Child First Aid (Asynchronous & Practical) | First Aid Training Singapore", excerpt: "Master essential Child First Aid skills in this 2.5-day blended course. Accredited by SRFAC and recognized by ECDA to meet childcare center requirements." },
 ];
 
 /** The six posts shown on the client home page (title, date, excerpt, photo, post link). */
@@ -351,17 +351,24 @@ function Home() {
           <p className="eyebrow dark center">Blog</p>
           <h2>Expert Tips And Insights On Safety And Professional Training In Singapore</h2>
           <div className="home-blog-grid">
-            {HOME_POSTS.map((p) => (
-              <a key={p.link} href={p.link} className="home-blog-card">
-                <img src={p.img} alt="" loading="lazy" />
-                <h3>{p.title}</h3>
-                <p className="home-blog-date">{p.date}</p>
-                <p>{p.excerpt}</p>
-                <span className="view">+ Read More</span>
-              </a>
-            ))}
+            {HOME_POSTS.map((p) => {
+              // Open our own article when the post is in the blog; the client's old address is only a fallback.
+              const post = BLOG_POSTS.find((b) => b.title === p.title);
+              const inner = (
+                <>
+                  <img src={p.img} alt="" loading="lazy" />
+                  <h3>{p.title}</h3>
+                  <p className="home-blog-date">{p.date}</p>
+                  <p>{p.excerpt}</p>
+                  <span className="view">+ Read More</span>
+                </>
+              );
+              return post
+                ? <Link key={p.title} to={`/blog/${post.slug.slice(5)}`} className="home-blog-card">{inner}</Link>
+                : <a key={p.title} href={p.link} className="home-blog-card">{inner}</a>;
+            })}
           </div>
-          <div className="center"><a className="btn btn-primary btn-pill" href={`${SOURCE_SITE}/blog/`}>Discover More Insights</a></div>
+          <div className="center"><Link className="btn btn-primary btn-pill" to="/blog">Discover More Insights</Link></div>
         </div>
       </section>
       <EnquireBand />
@@ -495,6 +502,10 @@ function BlogPostPage() {
       }));
     return () => { live = false; };
   }, [slug]);
+  // Same title pattern as the client's articles: the post title, then the site name.
+  useEffect(() => {
+    if (page) document.title = `${page.title} - Singapore Safety Training Centre for Workplace Compliance`;
+  }, [page]);
   if (missing) return <NotFound />;
   if (!page) return <section className="section"><div className="container"><p>Loading…</p></div></section>;
   return <CmsPage slug={"post-" + slug} page={page} footer={<EnquireBand />} />;
