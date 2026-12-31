@@ -18,15 +18,28 @@ export class ApiError extends Error {
   }
 }
 
+// Reads are kept for a minute so switching tabs or roles is instant. Any write (POST) clears every
+// cached read, so a saved change shows at once; errors are never cached.
+const READ_CACHE_MS = 60_000;
+const readCache = new Map<string, { at: number; data: unknown }>();
+
 async function call<T>(path: string, body?: unknown): Promise<T> {
+  const isRead = body === undefined;
+  if (isRead) {
+    const hit = readCache.get(path);
+    if (hit && Date.now() - hit.at < READ_CACHE_MS) return hit.data as T;
+  } else {
+    readCache.clear();
+  }
   const res = await fetch(path, {
-    method: body === undefined ? "GET" : "POST",
-    headers: body === undefined ? undefined : { "content-type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    method: isRead ? "GET" : "POST",
+    headers: isRead ? undefined : { "content-type": "application/json" },
+    body: isRead ? undefined : JSON.stringify(body),
     credentials: "same-origin",
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(res.status, (json as { error?: string; message?: string }).error ?? (json as { message?: string }).message ?? "Something went wrong.");
+  if (isRead) readCache.set(path, { at: Date.now(), data: json });
   return json as T;
 }
 
