@@ -71,6 +71,7 @@ function Header() {
           </div>
           <NavLink className="desk" to="/location">Location</NavLink>
           <NavLink className="desk" to="/faq">FAQs</NavLink>
+          <NavLink className="m-only" to="/contact">Contact Us</NavLink>
           <div className="m-menu">
             <div className="m-group">
               <button type="button" className={"m-row" + (group === "about" ? " open" : "")} aria-expanded={group === "about"} onClick={() => toggleGroup("about")}>

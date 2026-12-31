@@ -201,6 +201,8 @@ h2 { font-size: 1.6rem; margin-top: 0; }
   .logo img { height: 60px; }
 }
 .main-nav .nav-contact svg { color: #444; }
+/* Contact Us inside the phone menu only (the desktop header has its own button) */
+@media (min-width: 901px) { .main-nav .m-only { display: none; } }
 .search-btn { color: #222; }
 
 /* Home page, following the client's home page sections in order. */
