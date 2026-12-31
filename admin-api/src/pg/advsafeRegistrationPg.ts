@@ -66,6 +66,43 @@ function summaryHtml(r: Record<string, unknown>, trainees: Trainee[]): string {
 <p>Reference: registration ${esc(r.id)}. Status: new.</p>`;
 }
 
+// Learner confirmation: the layout of the Tertiary Infotech registration email (app/locale/en_US/template/email/mmd_email/course_registration.html),
+// with Advance Safe's name and contact. Payment is not taken online yet, so the header says "Received", not "Confirmed".
+function learnerEmailHtml(o: { name: string; course: string; dates: string; id: number; sponsorship: string }): string {
+  const row = (label: string, value: string) =>
+    `<tr><td style="font-size:13px;color:#64748b;padding-top:4px;">${label}</td><td style="font-size:14px;font-weight:600;text-align:right;padding-top:4px;">${value}</td></tr>`;
+  return `<body style="margin:0;padding:0;background:#f3f4f6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:24px 0;"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">
+<tr><td style="background:#0f172a;padding:24px 28px;color:#ffffff;">
+  <div style="font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#94a3b8;">Advance Safe Consultants</div>
+  <div style="font-size:22px;font-weight:700;margin-top:6px;">Registration Received</div>
+</td></tr>
+<tr><td style="padding:28px 28px 8px 28px;color:#0f172a;">
+  <p style="margin:0 0 12px 0;font-size:15px;line-height:1.55;">Hi ${esc(o.name)},</p>
+  <p style="margin:0 0 12px 0;font-size:15px;line-height:1.55;">Thanks for registering. We have received your registration for the following course:</p>
+</td></tr>
+<tr><td style="padding:8px 28px 4px 28px;color:#0f172a;font-size:15px;"><strong>${esc(o.course)}</strong><br>${esc(o.dates)}</td></tr>
+<tr><td style="padding:16px 28px 8px 28px;color:#0f172a;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e2e8f0;padding-top:12px;">
+    <tr><td style="font-size:13px;color:#64748b;">Registration reference</td><td style="font-size:14px;font-weight:600;text-align:right;">#${o.id}</td></tr>
+    ${row("Sponsorship", o.sponsorship === "company" ? "Company Sponsored" : "Self Sponsored")}
+  </table>
+</td></tr>
+<tr><td style="padding:20px 28px 8px 28px;color:#0f172a;">
+  <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#64748b;margin-bottom:8px;">What happens next</div>
+  <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#0f172a;">
+    <li>Our team will contact you to confirm your registration and the payment details.</li>
+    <li>Write to ${REGISTRATION_INBOX} for any questions.</li>
+  </ul>
+</td></tr>
+<tr><td style="padding:24px 28px;color:#64748b;font-size:12px;line-height:1.5;border-top:1px solid #e2e8f0;">
+  Advance Safe Consultants Pte Ltd<br/>
+  This email was sent because you registered for a course on our site. If you didn't make this registration, please contact us at ${REGISTRATION_INBOX}.
+</td></tr>
+</table></td></tr></table></body>`;
+}
+
 /** Saves the registration, then emails staff and the learner. Mail failures are logged, never fail the registration. */
 export async function createRegistration(input: RegistrationInput): Promise<{ id: number }> {
   const [klass] = await pq<Record<string, unknown>>(
@@ -88,8 +125,7 @@ export async function createRegistration(input: RegistrationInput): Promise<{ id
   }
   try {
     await sendHtmlMail(input.contact_email, `We have received your registration: ${klass.course_name}`,
-      `<p>Dear ${esc(input.contact_name)},</p><p>Thank you for registering for <strong>${esc(klass.course_name)}</strong> (${esc(dates)}).</p>
-<p>Our team will contact you to confirm your registration and the payment details.</p><p>Advance Safe Consultants</p>`);
+      learnerEmailHtml({ name: input.contact_name, course: String(klass.course_name), dates, id, sponsorship: input.sponsorship }));
   } catch (err) {
     console.error("registration learner email failed", id, (err as Error).message);
   }
