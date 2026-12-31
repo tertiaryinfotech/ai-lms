@@ -5,7 +5,7 @@ import type { CmsBlock, CmsPage as CmsPageData } from "./data/cmsPages";
 const isIcon = (src: string) => /icon/i.test(src);
 
 // Links the client puts on words inside list items and fact lines (client course pages).
-const CLIENT = "https://www.advancesafe.com.sg/courses/";
+const CLIENT = "/courses/course/";
 const SHARED_LINKS: [string, string][] = [
   ["LTA Compliance", "https://www.lta.gov.sg/content/dam/ltagov/industry_innovations/industry_matters/development_construction_resources/Street_Work_Proposals/codes_of_practice/COP_Traffic_Control_at_Work_Zone_July_2019_Edition.pdf"],
   ["Basic Traffic Control Course", CLIENT + "btcc-traffic-control-courses-for-workers/"],

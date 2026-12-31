@@ -116,12 +116,19 @@ export function FaqPage() {
   );
 }
 
+// "Privacy Policy (PDPA)" in the Terms points at our own privacy policy page.
+function withPdpaLink(text: string): ReactNode {
+  const parts = text.split("Privacy Policy (PDPA)");
+  if (parts.length === 1) return text;
+  return parts.flatMap((part, i) => (i === 0 ? [part] : [<Link key={"pdpa" + i} to="/privacy-policy">Privacy Policy (PDPA)</Link>, part]));
+}
+
 export function LegalPage({ title, blocks }: { title: string; blocks: LegalBlock[] }) {
   // Consecutive list items are grouped into one numbered list, as on the client site.
   const groups: ReactNode[] = [];
   let run: string[] = [];
   const flush = (key: number) => {
-    if (run.length) groups.push(<ol key={"ol" + key} className="legal-list">{run.map((t, j) => <li key={j}>{t}</li>)}</ol>);
+    if (run.length) groups.push(<ol key={"ol" + key} className="legal-list">{run.map((t, j) => <li key={j}>{withPdpaLink(t)}</li>)}</ol>);
     run = [];
   };
   blocks.forEach(([tag, text], i) => {
@@ -129,7 +136,7 @@ export function LegalPage({ title, blocks }: { title: string; blocks: LegalBlock
     flush(i);
     if (tag === "h2") groups.push(<h2 key={i}>{text}</h2>);
     else if (tag === "h3") groups.push(<h3 key={i}>{text}</h3>);
-    else groups.push(<p key={i}>{text}</p>);
+    else groups.push(<p key={i}>{withPdpaLink(text)}</p>);
   });
   flush(blocks.length);
   return (
