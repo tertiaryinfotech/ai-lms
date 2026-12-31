@@ -103,6 +103,22 @@ function Header() {
   );
 }
 
+// Newsletter band above the footer, as on the client's site. The sign-up is shown but switched off:
+// it does not take addresses yet (newsletter not connected).
+function NewsletterBand() {
+  return (
+    <section className="newsletter-band">
+      <div className="container">
+        <h3>Stay Updated With Our Newsletter</h3>
+        <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
+          <input type="email" placeholder="Enter your email address" aria-label="Email address" disabled />
+          <button type="submit" disabled>Subscribe</button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="site-footer">
@@ -608,6 +624,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+      <NewsletterBand />
       <Footer />
     </>
   );
