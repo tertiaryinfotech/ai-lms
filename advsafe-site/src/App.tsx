@@ -62,14 +62,11 @@ function Header() {
           <div className="desk desk-drop">
             <NavLink to="/courses">Our Courses</NavLink>
             <div className="desk-panel courses-panel">
-              {CATEGORIES.map((c) => (
-                <div key={c.slug}>
-                  <Link className="desk-cat" to={`/courses/${c.slug}`}>{c.name}</Link>
-                  {COURSES.filter((x) => x.category === c.slug).map((x) => (
-                    <Link key={x.slug} to={`/courses/course/${x.slug}`}>{x.title}</Link>
-                  ))}
-                </div>
-              ))}
+              {/* As on the client site: four short links, no individual courses. */}
+              <Link to="/courses/first-aid">First Aid</Link>
+              <Link to="/courses/fire-safety">Fire Safety</Link>
+              <Link to="/courses/traffic-control">Traffic Control</Link>
+              <Link to="/wsh-services">WSH Services</Link>
             </div>
           </div>
           <NavLink className="desk" to="/location">Location</NavLink>
