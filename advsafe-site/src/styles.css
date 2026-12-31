@@ -379,6 +379,9 @@ body { overflow-x: hidden; }
   .legal-inner[class*="cms-page-course-"] > p:not(.legal-crumbs) { margin-left: 100px; margin-right: 100px; }
 }
 .legal-inner[class*="cms-page-course-"] .cms-features p { font-family: "Poppins", sans-serif; font-size: 15px; font-weight: 400; line-height: 25.5px; color: #555; }
+/* Learning Outcomes heading sits inside the pale band, as on the client course page (the heading is followed by the feature cards). */
+.legal-inner[class*="cms-page-course-"] h2:has(+ .cms-features) { width: 100vw; position: relative; left: 50%; transform: translateX(-50%); background: #f4f7fb; box-sizing: border-box; padding: 48px max(20px, calc((100vw - 1220px) / 2)) 0; margin: 117px 0 0; }
+.legal-inner[class*="cms-page-course-"] h2:has(+ .cms-features) + .cms-features { margin-top: 0; padding-top: 25px; }
 /* Course facts list and buttons, as on the client course page: 14px list with 36px rows; 55px buttons 20px apart. */
 .legal-inner[class*="cms-page-course-"] .cms-list.cms-arrows li { font-family: "Montserrat", sans-serif; font-size: 14px; line-height: 21px; margin-bottom: 15px; }
 .legal-inner[class*="cms-page-course-"] .cms-cta { gap: 20px; }
