@@ -17,19 +17,28 @@ const TIMEOUT_MS = 6000;
 // Category descriptions are not in the database yet, so the bundled ones are kept by slug.
 const BUNDLED_BLURB: Record<string, string> = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.blurb]));
 
+// Set when any part of the content fell back to the bundled copy, so the storefront can say so.
+let usingBundled = false;
+
+/** True when the page is showing the built-in copy because the live content did not load. */
+export function isUsingBundledContent(): boolean {
+  return usingBundled;
+}
+
 async function fetchRows<T>(kind: string): Promise<T[] | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(`${CONTENT_API}/api/public/advsafe/${kind}`, { signal: controller.signal });
-    if (!res.ok) return null;
-    const rows = (await res.json()) as T[];
-    return Array.isArray(rows) && rows.length > 0 ? rows : null;
+    const rows = res.ok ? ((await res.json()) as T[]) : null;
+    if (Array.isArray(rows) && rows.length > 0) return rows;
   } catch {
-    return null;
+    // Timeout or network error: keep the bundled copy below.
   } finally {
     clearTimeout(timer);
   }
+  usingBundled = true;
+  return null;
 }
 
 function replaceList<T>(target: T[], items: T[]) {

@@ -8,7 +8,7 @@ import { LegalPage } from "./StaticPages";
 import { SchedulePage } from "./SchedulePage";
 import { RegisterPage } from "./RegisterPage";
 import { CmsPage } from "./CmsPage";
-import { CONTENT_API } from "./content";
+import { CONTENT_API, isUsingBundledContent } from "./content";
 
 import { BLOG_POSTS } from "./data/cmsPages";
 import { COURSE_BANNERS } from "./data/courseBanners";
@@ -620,6 +620,7 @@ function NotFound() {
 export default function App() {
   return (
     <>
+      {isUsingBundledContent() && <p className="content-notice" role="status">We're showing our saved course list while our live system reconnects.</p>}
       <Header />
       <main>
         <Routes>

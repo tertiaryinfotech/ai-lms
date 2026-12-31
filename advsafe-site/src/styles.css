@@ -204,6 +204,7 @@ h2 { font-size: 1.6rem; margin-top: 0; }
 .btn-teal { background: #219caf; color: #fff; }
 .btn-block { box-sizing: border-box; }
 
+.content-notice { margin: 0; background: #fff7e0; color: #5b4a00; text-align: center; font-family: "Montserrat", sans-serif; font-size: 14px; line-height: 21px; padding: 8px 16px; border-bottom: 1px solid #f0d98a; }
 .home-featured { background: #335aad; padding: 70px 0 80px; color: #fff; }
 .home-featured-inner { max-width: 1220px; margin: 0 auto; padding: 0; display: grid; grid-template-columns: 285px 1fr; gap: 26px; align-items: start; }
 .home-featured-intro .eyebrow { color: #fff; font-size: 16px; letter-spacing: .03em; margin: 0 0 14px; font-weight: 500; text-transform: uppercase; }
