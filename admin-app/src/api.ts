@@ -23,6 +23,21 @@ export class ApiError extends Error {
 const READ_CACHE_MS = 60_000;
 const readCache = new Map<string, { at: number; data: unknown }>();
 
+// Counts requests in flight, so the page can show one spinner while anything is still loading.
+type BusyListener = (busy: boolean) => void;
+const busyListeners = new Set<BusyListener>();
+let inFlight = 0;
+
+export function onApiBusy(listener: BusyListener): () => void {
+  busyListeners.add(listener);
+  return () => { busyListeners.delete(listener); };
+}
+
+function trackInFlight(delta: number) {
+  inFlight += delta;
+  busyListeners.forEach((listener) => listener(inFlight > 0));
+}
+
 async function call<T>(path: string, body?: unknown): Promise<T> {
   const isRead = body === undefined;
   if (isRead) {
@@ -31,16 +46,21 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   } else {
     readCache.clear();
   }
-  const res = await fetch(path, {
-    method: isRead ? "GET" : "POST",
-    headers: isRead ? undefined : { "content-type": "application/json" },
-    body: isRead ? undefined : JSON.stringify(body),
-    credentials: "same-origin",
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(res.status, (json as { error?: string; message?: string }).error ?? (json as { message?: string }).message ?? "Something went wrong.");
-  if (isRead) readCache.set(path, { at: Date.now(), data: json });
-  return json as T;
+  trackInFlight(1);
+  try {
+    const res = await fetch(path, {
+      method: isRead ? "GET" : "POST",
+      headers: isRead ? undefined : { "content-type": "application/json" },
+      body: isRead ? undefined : JSON.stringify(body),
+      credentials: "same-origin",
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new ApiError(res.status, (json as { error?: string; message?: string }).error ?? (json as { message?: string }).message ?? "Something went wrong.");
+    if (isRead) readCache.set(path, { at: Date.now(), data: json });
+    return json as T;
+  } finally {
+    trackInFlight(-1);
+  }
 }
 
 export const api = {

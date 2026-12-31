@@ -299,6 +299,8 @@ button, input, select { font: inherit; color: inherit; }
 .spinner-inline { display: inline-flex; align-items: center; gap: 8px; }
 .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--b2); border-top-color: var(--blue); animation: spin .8s linear infinite; flex: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
+/* One page-wide spinner while any request is still waiting on the server (ApiBusy.tsx). */
+.api-busy { position: fixed; top: 14px; right: 18px; z-index: 1000; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--b2); background: var(--b1); color: var(--t2); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
 
 /* Sign-in screens: layout and colours of the ai-mms admin login (colours matched from its screenshot) */
