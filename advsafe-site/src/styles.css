@@ -354,6 +354,11 @@ body { overflow-x: hidden; }
 .cms-page-about .cms-list, .cms-page-wsh-services .cms-list, .cms-page-location .cms-list, .cms-page-client-reviews .cms-list { margin: 0 0 16px 16px; }
 .cms-page-about .cms-list li, .cms-page-wsh-services .cms-list li, .cms-page-location .cms-list li, .cms-page-client-reviews .cms-list li { margin: 0; line-height: 1.45; }
 .cms-page-about .cms-split, .cms-page-wsh-services .cms-split { gap: 75px; }
+/* About Us as the client's: content starts 70px under the banner; body text Montserrat 14px 500 grey, 21px lines; intro centred */
+.legal-body:has(> .legal-inner.cms-page-about) { padding-top: 0; }
+.cms-page-about > .cms-split:first-child { margin-top: 0; }
+.cms-page-about .cms-split-text p, .cms-page-about .cms-split-text .cms-list li { font-family: "Montserrat", sans-serif; font-size: 14px; font-weight: 500; color: #737373; line-height: 21px; }
+.cms-page-about > h2 + p { font-family: "Montserrat", sans-serif; font-size: 16px; font-weight: 500; line-height: 24px; color: #555; text-align: center; max-width: 760px; margin: 0 auto 30px; }
 .cms-split-band { width: 100vw; position: relative; left: 50%; transform: translateX(-50%); background: #f4f8fd; box-sizing: border-box; padding: 80px max(20px, calc((100vw - 1220px) / 2)); margin: 40px 0; max-width: none; }
 .cms-split-band .cms-img { margin: 0; }
 .legal-inner.cms-page-client-reviews h2 { text-align: left; }
