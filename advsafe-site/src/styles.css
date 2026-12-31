@@ -340,6 +340,8 @@ body { overflow-x: hidden; }
 .blog-card { background: #f7f9fc; border-radius: 26px; padding: 15px 15px 20px; }
 .blog-card img { height: 193px; border-radius: 18px; }
 .blog-card h3 { font-style: italic; font-weight: 700; font-family: "Poppins", sans-serif; font-size: 20px; line-height: 24px; letter-spacing: -0.63px; color: #333; }
+/* the fourth card's title wraps "You" onto line 3 as on the client site */
+.blog-grid .blog-card:nth-child(4) h3 { letter-spacing: -0.4px; }
 .blog-card p:not(.blog-date) { font-family: "Montserrat", sans-serif; font-size: 14px; font-weight: 500; line-height: 21px; color: #737373; }
 /* Title, date, excerpt and Read More sit 20px in from the card edge, as on the client (the image stays at 15px). */
 .blog-card > h3, .blog-card > p, .blog-card > .blog-more { margin-left: 5px; margin-right: 5px; }
