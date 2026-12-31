@@ -187,9 +187,16 @@ h2 { font-size: 1.6rem; margin-top: 0; }
 .main-nav .nav-contact:hover { background: #f4f8ff; }
 /* Desktop header as on the client site: links start after the logo with 50px between them, then search and Contact Us at the right edge (search first). */
 @media (min-width: 901px) {
-  .main-nav { flex: 1; gap: 50px; padding-left: 131px; }
+  .header-inner { flex-wrap: nowrap; }
+  .main-nav { flex: 1; gap: 50px; padding-left: 131px; flex-wrap: nowrap; min-width: 0; }
+  .main-nav a { white-space: nowrap; }
   .main-nav .search-btn { order: 0; margin-left: auto; }
-  .main-nav .nav-contact { order: 1; }
+  .main-nav .nav-contact { order: 1; flex-shrink: 0; white-space: nowrap; }
+}
+/* narrower desktop windows: keep the header on one row */
+@media (min-width: 901px) and (max-width: 1320px) {
+  .main-nav { gap: 26px; padding-left: 48px; }
+  .logo img { height: 60px; }
 }
 .main-nav .nav-contact svg { color: #444; }
 .search-btn { color: #222; }
