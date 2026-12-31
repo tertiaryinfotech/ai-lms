@@ -138,7 +138,7 @@ h2 { font-size: 1.6rem; margin-top: 0; }
 .reviews-widget { margin: 20px 0; min-height: 120px; }
 
 /* Legal pages (Privacy Policy, Terms & Conditions): the client's inner-page banner, grey body text, bold capital headings, numbered lists. */
-.legal-hero { position: relative; min-height: 270px; background-size: cover; background-position: center; display: flex; align-items: center; }
+.legal-hero { position: relative; min-height: 286px; background-size: cover; background-position: center; display: flex; align-items: center; }
 .legal-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .15) 60%, rgba(0, 0, 0, 0) 100%); }
 .legal-hero-inner { position: relative; max-width: 1180px; width: 100%; margin: 0 auto; padding: 60px 30px; color: #fff; }
 .legal-hero h1 { font-family: "Montserrat", sans-serif; font-style: italic; font-weight: 700; font-size: 46px; line-height: 46px; letter-spacing: -1.35px; margin: 0 0 18px; color: #fff; }
