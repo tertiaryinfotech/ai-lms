@@ -560,11 +560,10 @@ body { overflow-x: hidden; }
 @media (min-width: 901px) {
   .desk-drop { position: relative; display: inline-flex; align-items: center; }
   .desk-panel { display: none; position: absolute; top: calc(100% + 4px); left: -16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, .14); padding: 14px 20px; z-index: 60; flex-direction: column; gap: 4px; }
-  .about-panel { min-width: 230px; }
   /* As on the client site: a small white box of four links under Our Courses. */
-  .courses-panel { left: 0; top: calc(100% + 6px); width: 190px; padding: 0; gap: 0; border-radius: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
-  .desk-panel.courses-panel a { display: block; padding: 11px 20px; font-family: "Montserrat", sans-serif; font-size: 14px; font-weight: 500; color: #555; white-space: nowrap; border-top: 1px solid #eef0f3; }
-  .desk-panel.courses-panel a:first-child { border-top: 0; }
+  .courses-panel, .about-panel { left: 0; top: calc(100% + 6px); width: 190px; padding: 0; gap: 0; border-radius: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
+  .desk-panel.courses-panel a, .desk-panel.about-panel a { display: block; padding: 11px 20px; font-family: "Montserrat", sans-serif; font-size: 14px; font-weight: 500; color: #555; white-space: nowrap; border-top: 1px solid #eef0f3; }
+  .desk-panel.courses-panel a:first-child, .desk-panel.about-panel a:first-child { border-top: 0; }
   .desk-drop:hover .desk-panel, .desk-drop:focus-within .desk-panel { display: flex; }
   .desk-panel a { font-size: 15px; font-weight: 500; color: #333; white-space: nowrap; padding: 4px 0; }
   .desk-panel .desk-cat { font-weight: 800; margin-top: 6px; color: #1f2937; }
