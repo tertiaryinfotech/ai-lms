@@ -534,7 +534,6 @@ function CoursePage() {
           <Link className="btn btn-primary btn-pill" to="/contact">Enquire Now</Link>
         </div>
       }
-      footer={<EnquireBand />}
     />
   );
 }
@@ -590,10 +589,10 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<SiteCmsPage slug="about" banner="/images/pages/about/about-banner-1.jpg" />} />
+          <Route path="/about" element={<SiteCmsPage slug="about" banner="/images/pages/about/about-banner-1.jpg" footer={<EnquireBand />} />} />
           <Route path="/location" element={<SiteCmsPage slug="location" banner="/images/pages/location/location-banner.jpg" mapSlot={<div className="cms-map-wrap"><a className="cms-open-map" href="https://www.google.com/maps/search/?api=1&query=21+Woodlands+Close+%2306-44+Primz+Bizhub+Singapore+737854" target="_blank" rel="noopener noreferrer">Open in Maps</a><iframe className="cms-map" title="Map to 21 Woodlands Close" loading="lazy" src="https://www.google.com/maps?q=21+Woodlands+Close+%2306-44+Primz+Bizhub+Singapore+737854&output=embed" /></div>} />} />
           <Route path="/faq" element={<SiteCmsPage slug="faq" footer={<EnquireBand />} />} />
-          <Route path="/wsh-services" element={<SiteCmsPage slug="wsh-services" />} />
+          <Route path="/wsh-services" element={<SiteCmsPage slug="wsh-services" footer={<EnquireBand />} />} />
           <Route path="/join-us" element={<SiteCmsPage slug="join-us" footer={<EnquireBand />} />} />
           <Route path="/our-client-reviews" element={<SiteCmsPage slug="client-reviews" after={<div className="reviews-widget elfsight-app-e75b6825-141d-4e71-bb94-699bd32c9307" data-elfsight-app-lazy="" />} footer={<EnquireBand />} />} />
           <Route path="/contact" element={<Contact />} />
