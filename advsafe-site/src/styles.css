@@ -141,7 +141,7 @@ h2 { font-size: 1.6rem; margin-top: 0; }
 .legal-hero { position: relative; min-height: 270px; background-size: cover; background-position: center; display: flex; align-items: center; }
 .legal-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .15) 60%, rgba(0, 0, 0, 0) 100%); }
 .legal-hero-inner { position: relative; max-width: 1180px; width: 100%; margin: 0 auto; padding: 60px 30px; color: #fff; }
-.legal-hero h1 { font-family: "Montserrat", sans-serif; font-style: italic; font-weight: 800; font-size: 54px; line-height: 1.1; margin: 0 0 18px; color: #fff; }
+.legal-hero h1 { font-family: "Montserrat", sans-serif; font-style: italic; font-weight: 700; font-size: 46px; line-height: 46px; letter-spacing: -1.35px; margin: 0 0 18px; color: #fff; }
 .legal-crumbs { margin: 0; font-family: "Montserrat", sans-serif; font-size: 15px; color: #fff; }
 .legal-crumbs a { color: #fff; text-decoration: none; }
 .legal-crumbs a:hover { text-decoration: underline; }
@@ -158,7 +158,7 @@ h2 { font-size: 1.6rem; margin-top: 0; }
 /* Course listing, as on the client course listing: category tabs, four photo tiles per row, green and grey pills. */
 .course-listing .course-search input { max-width: 420px; }
 .cat-tabs { display: flex; border: 1px solid #335aad; border-radius: 6px; overflow: hidden; margin: 6px 0 26px; }
-.cat-tab { flex: 1 1 0; background: #fff; border: 0; border-left: 1px solid #335aad; padding: 22px 10px; font-family: "Montserrat", sans-serif; font-style: italic; font-weight: 800; font-size: 17px; color: #333; cursor: pointer; line-height: 1.25; }
+.cat-tab { flex: 1 1 0; background: #fff; border: 0; border-left: 1px solid #335aad; padding: 15px 15px; font-family: "Montserrat", sans-serif; font-style: italic; font-weight: 700; font-size: 22px; color: #333; cursor: pointer; line-height: 33px; letter-spacing: -0.78px; }
 .cat-tab:first-child { border-left: 0; }
 .cat-tab:hover { background: #f4f8ff; }
 .cat-tab.active { background: #219caf; color: #fff; }
@@ -175,7 +175,7 @@ h2 { font-size: 1.6rem; margin-top: 0; }
 .tile-body h3 { font-family: "Montserrat", sans-serif; font-style: italic; font-weight: 800; font-size: 19px; line-height: 1.25; color: #1f2937; margin: 0 0 10px; }
 .tile-body p { font-family: "Poppins", sans-serif; font-size: 14px; line-height: 1.55; color: #555; margin: 0; }
 @media (max-width: 1000px) { .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .course-grid { grid-template-columns: 1fr; } .cat-tabs { flex-wrap: wrap; } .cat-tab { flex: 1 1 33%; font-size: 14px; padding: 14px 8px; } }
+@media (max-width: 600px) { .course-grid { grid-template-columns: 1fr; } .cat-tabs { flex-wrap: wrap; } .cat-tab { flex: 1 1 33%; font-size: 16px; padding: 14px 8px; } }
 
 /* Header as on the client site: taller bar, larger logo, outlined Contact Us with icon. */
 .header-inner { min-height: 100px; }
