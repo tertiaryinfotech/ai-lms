@@ -481,13 +481,15 @@ function BlogPostPage() {
   const [missing, setMissing] = useState(false);
   useEffect(() => {
     let live = true;
+    // The index links drop the "post-" prefix from the stored slug, so add it back before the lookup.
+    const key = slug.startsWith("post-") ? slug : "post-" + slug;
     // The database copy of the article first; the bundled copy is the fallback if the API cannot answer.
-    fetch(`${CONTENT_API}/api/public/advsafe/blog/${slug}`)
+    fetch(`${CONTENT_API}/api/public/advsafe/blog/${key}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((post: { title: string; blocks: CmsPageData["blocks"] }) => { if (live) setPage({ title: post.title, banner: "", blocks: post.blocks }); })
       .catch(() => import("./data/cmsPosts").then((m) => {
         if (!live) return;
-        const p = m.CMS_POSTS["post-" + slug];
+        const p = m.CMS_POSTS[key];
         if (p) setPage(p);
         else setMissing(true);
       }));
